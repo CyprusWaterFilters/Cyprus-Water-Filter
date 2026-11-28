@@ -11,6 +11,7 @@ import { ProductEnquiry } from './product-enquiry';
 import { ScrollEntrances } from './scroll-entrances';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { outdoorHousings } from '@/lib/outdoor-housings';
 import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
 import { defaultFilters, isStandaloneRange, readFilters, filterProducts, type CatalogueFilters } from '@/lib/catalogue';
@@ -242,8 +243,11 @@ fx && <dl className="catalogue-detail-specs">
   const visibleThreeStage = threeStagePlusVariants.filter(({ variant, model }) =>
     filters.range === 'all' && filters.size === 'all' &&
     `Three Stage Plus ${variant} ${model}`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
-  const visibleCount = visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
-  const totalCount = threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
+  const visibleOutdoor = outdoorHousings.filter(([image, name]) =>
+    slug ? slug === `outdoor-${image}` : filters.range === 'all' && filters.size === 'all' &&
+      name.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+  const visibleCount = visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
+  const totalCount = outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
   const hasOtherOsmosis = otherOsmosisCards.some(Boolean);
   const active = filters.range !== 'all' || filters.size !== 'all' || filters.query !== '';
   return <>
@@ -343,7 +347,7 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
-      {(!slug || !slug.startsWith('three-stage-plus-')) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
+      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-'))) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
         <section className={slug ? undefined : "catalogue-browser"} id="reverse-osmosis" aria-labelledby={slug ? undefined : "reverse-osmosis-title"}>
           {!slug && <div className="catalogue-browser-heading">
             <h2 id="reverse-osmosis-title">{t('Reverse osmosis water filters')}</h2>
@@ -474,6 +478,22 @@ fx && <dl className="catalogue-detail-specs">
         </section>
       )}
       </>}
+      {visibleOutdoor.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
+        id="outdoor-filter-housings" aria-labelledby={slug ? undefined : 'outdoor-title'}>
+        {!slug && <div className="catalogue-browser-heading">
+          <h2 id="outdoor-title">{t('Outdoor Filter Housings')}</h2>
+        </div>}
+        <div className={slug ? undefined : 'catalogue-grid'}>
+          {visibleOutdoor.map(([image, name, english, greek]) => renderCard(
+            `outdoor-${image}`, name,
+            <img src={`/images/outdoor/${image}.webp`} alt={name} loading={slug ? 'eager' : 'lazy'}/>,
+            <>
+              <p>{language === 'el' ? greek : english}</p>
+              <ProductEnquiry model={name} onEnquire={enquire}/>
+            </>,
+          ))}
+        </div>
+      </section>}
       {!slug && <section className="catalogue-help" id="catalogue-help"><div><p className="eyebrow">{t('COMMERCIAL CAPABILITY. THE RIGHT HOME FIT.')}</p><h2>{t('Your water. Your home.')}<br/><em>{t('Your system.')}</em></h2><p>{t('Tell us about your water, available space and current setup. We’ll translate the commercial specifications into a clear residential recommendation.')}</p><button className="button white" onClick={() => enquire(t('choosing a commercial-grade water filter for my home'))}><MessageCircle size={20}/>{t('Match my home')}<ArrowUpRight size={18}/></button></div><div className="catalogue-range-guide">{ranges.map(range => <div key={range.name}><span>{range.name}</span><p>{t(range.purpose)}</p></div>)}<p className="catalogue-fit-note">{t('We’ll confirm price, compatibility and fitting options before you decide.')}</p></div></section>}
     </main>
     <SiteFooter onEnquire={enquire}/>

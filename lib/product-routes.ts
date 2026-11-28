@@ -1,3 +1,4 @@
+import { outdoorHousings } from './outdoor-housings';
 import { products } from './products';
 
 export function productSlug(model: string) {
@@ -5,6 +6,7 @@ export function productSlug(model: string) {
 }
 
 export const productRoutes: Record<string, string> = {
+  ...Object.fromEntries(outdoorHousings.map(([image, name]) => [`outdoor-${image}`, name])),
   ...Object.fromEntries(products.map(({ model }) => [productSlug(model), model])),
   'three-stage-plus-1': 'Three Stage Plus 1',
   'three-stage-plus-2': 'Three Stage Plus 2',
