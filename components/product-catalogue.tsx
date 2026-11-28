@@ -586,6 +586,10 @@ fx && <dl className="catalogue-detail-specs">
               <p>{cooler.type === 'countertop'
                 ? t('Countertop dispenser with separate hot and cold water taps.')
                 : t('Floor-standing dispenser with separate hot and cold water taps.')}</p>
+              {cooler.id === 'watercare-dwp-sl219' && <p className="catalogue-detail-note">
+                {language === 'el' ? 'Δέχεται σύνδεση με φίλτρο νερού.' : 'Can be connected to a water filter.'}
+                {' '}<a href="https://www.synergyforlife.com.cy/vi-7100/">{t('Technical specifications')}</a>
+              </p>}
               {cooler.filtration && <p>{t('Four filtration stages: sediment, pre-carbon, UF membrane and post-carbon.')}</p>}
               {cooler.id === 'watercare-dwp-816s' && <p>{t('The DWP-816SD datasheet lists a 4 L cold tank for UF or 6 L for RO, a 2.5 L hot tank and dimensions of 300 × 365 × 1000 mm (W × D × H).')}</p>}
               {cooler.specs && <>
