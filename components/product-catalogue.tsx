@@ -12,6 +12,7 @@ import { ScrollEntrances } from './scroll-entrances';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ecosoftSofteners, waterSofteners } from '@/lib/water-softeners';
+import { waterCoolers } from '@/lib/water-coolers';
 import { outdoorHousings } from '@/lib/outdoor-housings';
 import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
@@ -253,8 +254,11 @@ fx && <dl className="catalogue-detail-specs">
   const visibleEcosoftSofteners = ecosoftSofteners.filter(({ id, name, code }) =>
     slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
       `${name} ${code} water softener αποσκληρυντές νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
-  const visibleCount = visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
-  const totalCount = ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
+  const visibleCoolers = waterCoolers.filter(({ id, name }) =>
+    slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
+      `${name} water cooler dispenser ψύκτες νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+  const visibleCount = visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
+  const totalCount = waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
   const hasOtherOsmosis = otherOsmosisCards.some(Boolean);
   const active = filters.range !== 'all' || filters.size !== 'all' || filters.query !== '';
   return <>
@@ -354,7 +358,7 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
-      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
+      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
         <section className={slug ? undefined : "catalogue-browser"} id="reverse-osmosis" aria-labelledby={slug ? undefined : "reverse-osmosis-title"}>
           {!slug && <div className="catalogue-browser-heading">
             <h2 id="reverse-osmosis-title">{t('Reverse osmosis water filters')}</h2>
@@ -561,6 +565,32 @@ fx && <dl className="catalogue-detail-specs">
                 <div><dt>{t('Dimensions')}</dt><dd><bdi>{softener.dimensions}</bdi></dd></div>
               </dl>
               <ProductEnquiry model={softener.name} onEnquire={enquire}/>
+            </>,
+          ))}
+        </div>
+      </section>}
+      {visibleCoolers.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
+        id="water-coolers" aria-labelledby={slug ? undefined : 'water-coolers-title'}>
+        {!slug && <div className="catalogue-browser-heading">
+          <h2 id="water-coolers-title">{t('Water Coolers')}</h2>
+        </div>}
+        <div className={slug ? undefined : 'catalogue-grid'}>
+          {visibleCoolers.map(cooler => renderCard(cooler.id, cooler.name,
+            <div className="water-cooler-media">
+              <span className="water-cooler-origin" lang="en" dir="ltr">{'Made in Korea'}</span>
+              <img className={cooler.image === '816sd' ? 'water-cooler-catalogue-crop' : undefined}
+                src={`/images/water-coolers/${cooler.image}.webp`} alt={cooler.name} loading={slug ? 'eager' : 'lazy'}/>
+            </div>,
+            <>
+              <p>{cooler.type === 'countertop'
+                ? t('Countertop dispenser with separate hot and cold water taps.')
+                : t('Floor-standing dispenser with separate hot and cold water taps.')}</p>
+              {cooler.filtration && <p>{t('Four filtration stages: sediment, pre-carbon, UF membrane and post-carbon.')}</p>}
+              {cooler.id === 'watercare-dwp-816s' && <p>{t('The DWP-816SD datasheet lists a 4 L cold tank for UF or 6 L for RO, a 2.5 L hot tank and dimensions of 300 × 365 × 1000 mm (W × D × H).')}</p>}
+              {cooler.recall && <p className="catalogue-detail-note">{t('A Korean recall notice covers older units of this model. Confirm the serial number and recall status with the supplier before purchasing.')} <a href="https://www.safetykorea.kr/release/certDetail?certNum=HH071984-19001D&amp;certUid=5443012">{t('Recall notice')}</a></p>}
+              {cooler.alternative && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
+              {cooler.source && <p className="catalogue-detail-note"><a href={cooler.source}>{t('Puritec product information')}</a></p>}
+              <ProductEnquiry model={cooler.name} onEnquire={enquire}/>
             </>,
           ))}
         </div>
