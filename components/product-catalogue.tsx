@@ -576,10 +576,11 @@ fx && <dl className="catalogue-detail-specs">
         </div>}
         <div className={slug ? undefined : 'catalogue-grid'}>
           {visibleCoolers.map(cooler => renderCard(cooler.id, cooler.name,
-            <div className="water-cooler-media">
+            <div className={!slug && cooler.id === 'watercare-dwp-sl219' ? "water-cooler-media grid-cols-2" : "water-cooler-media"}>
               <span className="water-cooler-origin" lang="en" dir="ltr">{'Made in Korea'}</span>
               <img className={cooler.image === '816sd' ? 'water-cooler-catalogue-crop' : undefined}
                 src={`/images/water-coolers/${cooler.image}.webp`} alt={cooler.name} loading={slug ? 'eager' : 'lazy'}/>
+              {!slug && cooler.id === 'watercare-dwp-sl219' && <img src="/images/water-coolers/sl219-black.webp" alt="WaterCare DWP-SL219 Black" loading="lazy"/>}
             </div>,
             <>
               <p>{cooler.type === 'countertop'
