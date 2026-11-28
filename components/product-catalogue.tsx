@@ -494,6 +494,21 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
+      {!slug && !active && <section className="catalogue-browser" aria-labelledby="outdoor-installations-title">
+        <div className="catalogue-browser-heading">
+          <h2 id="outdoor-installations-title">{language === 'el' ? 'Φωτογραφίες εγκαταστάσεων' : 'Installation photos'}</h2>
+        </div>
+        <div className="catalogue-grid">
+          {[1, 2, 3, 4, 5].map(number => (
+            <img key={number} className="aspect-[4/5] w-full rounded-2xl bg-white object-contain"
+              src={`/images/outdoor/installation-${number}.webp`} loading="lazy"
+              alt={language === 'el' ? 'Εγκατάσταση φίλτρου νερού με τις σωληνώσεις της' : 'Water filter installation with pipework'}/>
+          ))}
+        </div>
+        <p className="mt-5">{language === 'el'
+          ? 'Στις εγκαταστάσεις δύο σταδίων, στο πρώτο περίβλημα μπαίνει φίλτρο ιζημάτων στο κατάλληλο μέγεθος και στο δεύτερο πολυφωσφορικό φίλτρο για τον περιορισμό των επικαθίσεων αλάτων.'
+          : 'In two-stage installations, the first housing takes a compatible sediment cartridge, and the second takes a polyphosphate cartridge to help limit limescale buildup.'}</p>
+      </section>}
       {!slug && <section className="catalogue-help" id="catalogue-help"><div><p className="eyebrow">{t('COMMERCIAL CAPABILITY. THE RIGHT HOME FIT.')}</p><h2>{t('Your water. Your home.')}<br/><em>{t('Your system.')}</em></h2><p>{t('Tell us about your water, available space and current setup. We’ll translate the commercial specifications into a clear residential recommendation.')}</p><button className="button white" onClick={() => enquire(t('choosing a commercial-grade water filter for my home'))}><MessageCircle size={20}/>{t('Match my home')}<ArrowUpRight size={18}/></button></div><div className="catalogue-range-guide">{ranges.map(range => <div key={range.name}><span>{range.name}</span><p>{t(range.purpose)}</p></div>)}<p className="catalogue-fit-note">{t('We’ll confirm price, compatibility and fitting options before you decide.')}</p></div></section>}
     </main>
     <SiteFooter onEnquire={enquire}/>
