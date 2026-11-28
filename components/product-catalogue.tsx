@@ -499,7 +499,7 @@ fx && <dl className="catalogue-detail-specs">
           <h2 id="outdoor-installations-title">{language === 'el' ? 'Φωτογραφίες εγκαταστάσεων' : 'Installation photos'}</h2>
         </div>
         <div className="catalogue-grid">
-          {[1, 2, 3, 4, 5].map(number => (
+          {[1, 2, 3, 4, 5, 6].map(number => (
             <img key={number} className="aspect-[4/5] w-full rounded-2xl bg-white object-contain"
               src={`/images/outdoor/installation-${number}.webp`} loading="lazy"
               alt={language === 'el' ? 'Εγκατάσταση φίλτρου νερού με τις σωληνώσεις της' : 'Water filter installation with pipework'}/>
