@@ -588,6 +588,21 @@ fx && <dl className="catalogue-detail-specs">
                 : t('Floor-standing dispenser with separate hot and cold water taps.')}</p>
               {cooler.filtration && <p>{t('Four filtration stages: sediment, pre-carbon, UF membrane and post-carbon.')}</p>}
               {cooler.id === 'watercare-dwp-816s' && <p>{t('The DWP-816SD datasheet lists a 4 L cold tank for UF or 6 L for RO, a 2.5 L hot tank and dimensions of 300 × 365 × 1000 mm (W × D × H).')}</p>}
+              {cooler.specs && <>
+                <dl className="catalogue-detail-specs">
+                  <div><dt>{t('Height')}</dt><dd><bdi>{cooler.specs.height}{' mm'}</bdi></dd></div>
+                  <div><dt>{t('Width')}</dt><dd><bdi>{cooler.specs.width}{' mm'}</bdi></dd></div>
+                  <div><dt>{t('Depth')}</dt><dd><bdi>{cooler.specs.depth}{' mm'}</bdi></dd></div>
+                  <div><dt>{t('Stainless-steel cold water tank')}</dt><dd><bdi>{cooler.specs.cold}</bdi></dd></div>
+                  <div><dt>{t('Stainless-steel hot water tank')}</dt><dd><bdi>{cooler.specs.hot}</bdi></dd></div>
+                  <div><dt>{t('Power supply')}</dt><dd><bdi>{'220 V AC · 50–60 Hz'}</bdi></dd></div>
+                  <div><dt>{t('Cooling and heating power')}</dt><dd><bdi>{'100 W / 450 W (±10%)'}</bdi></dd></div>
+                </dl>
+                <p className="catalogue-detail-note"><a href="https://www.ubsin.com/eng/products/WaterPurifier/HotColdWaterPurifier/Water-Purifer-DWP-815T-Feature.asp">{t('Technical specifications')}</a></p>
+              </>}
+              <p className="catalogue-detail-note">{cooler.specs
+                ? t('Exact hot and cold water outlet temperatures are not listed in the available specifications.')
+                : t('Tank capacities, outlet temperatures and dimensions are pending supplier confirmation.')}</p>
               {cooler.recall && <p className="catalogue-detail-note">{t('A Korean recall notice covers older units of this model. Confirm the serial number and recall status with the supplier before purchasing.')} <a href="https://www.safetykorea.kr/release/certDetail?certNum=HH071984-19001D&amp;certUid=5443012">{t('Recall notice')}</a></p>}
               {cooler.alternative && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
               {cooler.source && <p className="catalogue-detail-note"><a href={cooler.source}>{t('Puritec product information')}</a></p>}
