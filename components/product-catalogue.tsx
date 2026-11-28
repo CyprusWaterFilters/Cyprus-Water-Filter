@@ -11,6 +11,7 @@ import { ProductEnquiry } from './product-enquiry';
 import { ScrollEntrances } from './scroll-entrances';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { waterSofteners } from '@/lib/water-softeners';
 import { outdoorHousings } from '@/lib/outdoor-housings';
 import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
@@ -246,8 +247,11 @@ fx && <dl className="catalogue-detail-specs">
   const visibleOutdoor = outdoorHousings.filter(([image, name]) =>
     slug ? slug === `outdoor-${image}` : filters.range === 'all' && filters.size === 'all' &&
       name.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
-  const visibleCount = visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
-  const totalCount = outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
+  const visibleSofteners = waterSofteners.filter(({ id, name }) =>
+    slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
+      `${name} water softener αποσκληρυντές νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+  const visibleCount = visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
+  const totalCount = waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
   const hasOtherOsmosis = otherOsmosisCards.some(Boolean);
   const active = filters.range !== 'all' || filters.size !== 'all' || filters.query !== '';
   return <>
@@ -347,7 +351,7 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
-      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-'))) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
+      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-'))) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
         <section className={slug ? undefined : "catalogue-browser"} id="reverse-osmosis" aria-labelledby={slug ? undefined : "reverse-osmosis-title"}>
           {!slug && <div className="catalogue-browser-heading">
             <h2 id="reverse-osmosis-title">{t('Reverse osmosis water filters')}</h2>
@@ -510,6 +514,32 @@ fx && <dl className="catalogue-detail-specs">
         <p className="mt-5">{language === 'el'
           ? 'Στις εγκαταστάσεις δύο σταδίων, στο πρώτο περίβλημα μπαίνει φίλτρο ιζημάτων στο κατάλληλο μέγεθος και στο δεύτερο πολυφωσφορικό φίλτρο για τον περιορισμό των επικαθίσεων αλάτων.'
           : 'In two-stage installations, the first housing takes a compatible sediment cartridge, and the second takes a polyphosphate cartridge to help limit limescale buildup.'}</p>
+      </section>}
+      {visibleSofteners.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
+        id="water-softeners" aria-labelledby={slug ? undefined : 'water-softeners-title'}>
+        {!slug && <div className="catalogue-browser-heading">
+          <h2 id="water-softeners-title">{t('Water Softeners')}</h2>
+        </div>}
+        <div className={slug ? undefined : 'catalogue-grid'}>
+          {visibleSofteners.map(softener => renderCard(
+            softener.id, softener.name,
+            <img src={`/images/${softener.id}.webp`} alt={softener.name} width={softener.width} height={softener.height} loading={slug ? 'eager' : 'lazy'}/>,
+            <>
+              <p>{t('An ion-exchange resin softener that reduces water hardness. Includes a bypass, low-salt and service alerts, an anti-flood alarm and holiday mode.')}</p>
+              <dl className="catalogue-detail-specs">
+                <div><dt>{t('Nominal water flow')}</dt><dd><bdi>{number.format(softener.flow)}{' m³/h'}</bdi></dd></div>
+                <div><dt>{t('Softened water between regenerations at 10 °dH')}</dt><dd><bdi>{number.format(softener.capacity)}{' m³'}</bdi></dd></div>
+                <div><dt>{t('Resin volume')}</dt><dd><bdi>{softener.resin}{' L'}</bdi></dd></div>
+                <div><dt>{t('Average water per regeneration')}</dt><dd><bdi>{'<'}{softener.water}{' L'}</bdi></dd></div>
+                <div><dt>{t('Average salt per regeneration')}</dt><dd><bdi>{number.format(softener.salt)}{' kg'}</bdi></dd></div>
+                <div><dt>{t('Inlet and outlet')}</dt><dd><bdi>{'¾″'}</bdi></dd></div>
+                <div><dt>{t('Operating pressure')}</dt><dd><bdi>{number.format(1.5)}{'–6 bar'}</bdi></dd></div>
+                <div><dt>{t('Dimensions')}</dt><dd><bdi>{softener.dimensions}</bdi></dd></div>
+              </dl>
+              <ProductEnquiry model={softener.name} onEnquire={enquire}/>
+            </>,
+          ))}
+        </div>
       </section>}
       {!slug && <section className="catalogue-help" id="catalogue-help"><div><p className="eyebrow">{t('COMMERCIAL CAPABILITY. THE RIGHT HOME FIT.')}</p><h2>{t('Your water. Your home.')}<br/><em>{t('Your system.')}</em></h2><p>{t('Tell us about your water, available space and current setup. We’ll translate the commercial specifications into a clear residential recommendation.')}</p><button className="button white" onClick={() => enquire(t('choosing a commercial-grade water filter for my home'))}><MessageCircle size={20}/>{t('Match my home')}<ArrowUpRight size={18}/></button></div><div className="catalogue-range-guide">{ranges.map(range => <div key={range.name}><span>{range.name}</span><p>{t(range.purpose)}</p></div>)}<p className="catalogue-fit-note">{t('We’ll confirm price, compatibility and fitting options before you decide.')}</p></div></section>}
     </main>
