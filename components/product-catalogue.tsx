@@ -500,9 +500,11 @@ fx && <dl className="catalogue-detail-specs">
         </div>
         <div className="catalogue-grid">
           {[1, 2, 3, 4, 5, 6].map(number => (
-            <img key={number} className="aspect-[4/5] w-full rounded-2xl bg-white object-contain"
+            <div key={number} className="aspect-[4/5] overflow-hidden rounded-2xl bg-white">
+              <img className={number === 6 ? "h-full w-full scale-125 object-cover object-top origin-top" : "h-full w-full object-contain"}
               src={`/images/outdoor/installation-${number}.webp`} loading="lazy"
               alt={language === 'el' ? 'Εγκατάσταση φίλτρου νερού με τις σωληνώσεις της' : 'Water filter installation with pipework'}/>
+            </div>
           ))}
         </div>
         <p className="mt-5">{language === 'el'
