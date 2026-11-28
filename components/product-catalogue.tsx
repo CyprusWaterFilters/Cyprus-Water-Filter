@@ -577,44 +577,64 @@ fx && <dl className="catalogue-detail-specs">
         <div className={slug ? undefined : 'catalogue-grid'}>
           {visibleCoolers.map(cooler => renderCard(cooler.id, cooler.name,
             <div className={!slug && cooler.id === 'watercare-dwp-sl219' ? "water-cooler-media grid-cols-2" : "water-cooler-media"}>
-              <span className="water-cooler-origin" lang="en" dir="ltr">{'Made in Korea'}</span>
+              {cooler.id.startsWith('watercare-') && <span className="water-cooler-origin" lang="en" dir="ltr">{'Made in Korea'}</span>}
               <img className={cooler.image === '816sd' ? 'water-cooler-catalogue-crop' : undefined}
                 src={`/images/water-coolers/${cooler.image}.webp`} alt={cooler.name} loading={slug ? 'eager' : 'lazy'}/>
               {!slug && cooler.id === 'watercare-dwp-sl219' && <img src="/images/water-coolers/sl219-black.webp" alt="WaterCare DWP-SL219 Black" loading="lazy"/>}
             </div>,
             <>
-              <p>{cooler.type === 'countertop'
-                ? t('Countertop dispenser with separate hot and cold water taps.')
-                : t('Floor-standing dispenser with separate hot and cold water taps.')}</p>
-              {cooler.id === 'watercare-dwp-sl219' && <p className="catalogue-detail-note">
-                {language === 'el' ? 'Δέχεται σύνδεση με φίλτρο νερού.' : 'Can be connected to a water filter.'}
-                {' '}<a href="https://www.synergyforlife.com.cy/vi-7100/">{t('Technical specifications')}</a>
-              </p>}
-              {cooler.filtration && <p>{t('Four filtration stages: sediment, pre-carbon, UF membrane and post-carbon.')}</p>}
-              {cooler.id === 'watercare-dwp-816s' && <p>{t('The DWP-816SD datasheet lists a 4 L cold tank for UF or 6 L for RO, a 2.5 L hot tank and dimensions of 300 × 365 × 1000 mm (W × D × H).')}</p>}
-              {cooler.specs && <>
+              {cooler.id === 'avido-smart-pt-2488' ? <>
+                <p>{language === 'el'
+                  ? 'Επιτραπέζιος ψύκτης με απευθείας σύνδεση στην παροχή νερού. Διαθέτει οθόνη αφής για επιλογή θερμοκρασίας και ποσότητας, παιδική ασφάλεια για το ζεστό νερό και ένδειξη αλλαγής φίλτρων.'
+                  : 'Countertop dispenser that connects to the water supply. The touchscreen controls temperature and serving volume, with a child lock for hot water and filter replacement alerts.'}</p>
                 <dl className="catalogue-detail-specs">
-                  <div><dt>{t('Height')}</dt><dd><bdi>{cooler.specs.height}{' mm'}</bdi></dd></div>
-                  <div><dt>{t('Width')}</dt><dd><bdi>{cooler.specs.width}{' mm'}</bdi></dd></div>
-                  <div><dt>{t('Depth')}</dt><dd><bdi>{cooler.specs.depth}{' mm'}</bdi></dd></div>
-                  <div><dt>{t('Stainless-steel cold water tank')}</dt><dd><bdi>{cooler.specs.cold}</bdi></dd></div>
-                  <div><dt>{t('Stainless-steel hot water tank')}</dt><dd><bdi>{cooler.specs.hot}</bdi></dd></div>
-                  {cooler.id === 'watercare-dwp-sl219' ? <>
-                    <div><dt>{language === 'el' ? 'Θερμοκρασία κρύου νερού' : 'Cold water temperature'}</dt><dd><bdi>{'3–7 °C'}</bdi></dd></div>
-                    <div><dt>{language === 'el' ? 'Θερμοκρασία ζεστού νερού' : 'Hot water temperature'}</dt><dd><bdi>{'77–85 °C'}</bdi></dd></div>
-                    <div><dt>{language === 'el' ? 'Βάρος' : 'Weight'}</dt><dd><bdi>{'16 kg'}</bdi></dd></div>
-                    <div><dt>{language === 'el' ? 'Ισχύς ψύξης' : 'Cooling power'}</dt><dd><bdi>{'100 W'}</bdi></dd></div>
-                  </> : <>
-                    <div><dt>{t('Power supply')}</dt><dd><bdi>{'220 V AC · 50–60 Hz'}</bdi></dd></div>
-                    <div><dt>{t('Cooling and heating power')}</dt><dd><bdi>{'100 W / 450 W (±10%)'}</bdi></dd></div>
-                  </>}
+                  <div><dt>{t('Width')}</dt><dd><bdi>{'180 mm'}</bdi></dd></div>
+                  <div><dt>{t('Height')}</dt><dd><bdi>{'380 mm'}</bdi></dd></div>
+                  <div><dt>{t('Depth')}</dt><dd><bdi>{'425 mm'}</bdi></dd></div>
+                  <div><dt>{language === 'el' ? 'Δεξαμενή κρύου νερού' : 'Cold water tank'}</dt><dd><bdi>{'1.5 L'}</bdi></dd></div>
+                  <div><dt>{language === 'el' ? 'Παροχή κρύου νερού' : 'Cold water output'}</dt><dd><bdi>{'1.5 L/h'}</bdi></dd></div>
+                  <div><dt>{language === 'el' ? 'Θερμοκρασία κρύου νερού' : 'Cold water temperature'}</dt><dd><bdi>{'5–12 °C'}</bdi></dd></div>
+                  <div><dt>{language === 'el' ? 'Θερμοκρασία ζεστού νερού' : 'Hot water temperature'}</dt><dd><bdi>{'40–100 °C'}</bdi></dd></div>
+                  <div><dt>{t('Cooling and heating power')}</dt><dd><bdi>{'125 W / 2100 W'}</bdi></dd></div>
                 </dl>
-                {cooler.id !== 'watercare-dwp-sl219' && <p className="catalogue-detail-note"><a href="https://www.ubsin.com/eng/products/WaterPurifier/HotColdWaterPurifier/Water-Purifer-DWP-815T-Feature.asp">{t('Technical specifications')}</a></p>}
+                <p>{language === 'el'
+                  ? 'Άμεση θέρμανση. Η έκδοση UF συνδυάζει φίλτρο ιζημάτων και ενεργού άνθρακα, μεμβράνη υπερδιήθησης με ίνες ενεργού άνθρακα και UV-C.'
+                  : 'Instant heating. The UF configuration combines a sediment and carbon filter, an ultrafiltration membrane with activated carbon fibre, and UV-C.'}</p>
+                <p className="catalogue-detail-note"><a href="https://www.avidowater.com/wp-content/uploads/2025/11/Avido-PT-2488-Manual.pdf">{t('Technical specifications')}</a></p>
+              </> : <>
+                <p>{cooler.type === 'countertop'
+                  ? t('Countertop dispenser with separate hot and cold water taps.')
+                  : t('Floor-standing dispenser with separate hot and cold water taps.')}</p>
+                {cooler.id === 'watercare-dwp-sl219' && <p className="catalogue-detail-note">
+                  {language === 'el' ? 'Δέχεται σύνδεση με φίλτρο νερού.' : 'Can be connected to a water filter.'}
+                  {' '}<a href="https://www.synergyforlife.com.cy/vi-7100/">{t('Technical specifications')}</a>
+                </p>}
+                {cooler.filtration && <p>{t('Four filtration stages: sediment, pre-carbon, UF membrane and post-carbon.')}</p>}
+                {cooler.id === 'watercare-dwp-816s' && <p>{t('The DWP-816SD datasheet lists a 4 L cold tank for UF or 6 L for RO, a 2.5 L hot tank and dimensions of 300 × 365 × 1000 mm (W × D × H).')}</p>}
+                {cooler.specs && <>
+                  <dl className="catalogue-detail-specs">
+                    <div><dt>{t('Height')}</dt><dd><bdi>{cooler.specs.height}{' mm'}</bdi></dd></div>
+                    <div><dt>{t('Width')}</dt><dd><bdi>{cooler.specs.width}{' mm'}</bdi></dd></div>
+                    <div><dt>{t('Depth')}</dt><dd><bdi>{cooler.specs.depth}{' mm'}</bdi></dd></div>
+                    <div><dt>{t('Stainless-steel cold water tank')}</dt><dd><bdi>{cooler.specs.cold}</bdi></dd></div>
+                    <div><dt>{t('Stainless-steel hot water tank')}</dt><dd><bdi>{cooler.specs.hot}</bdi></dd></div>
+                    {cooler.id === 'watercare-dwp-sl219' ? <>
+                      <div><dt>{language === 'el' ? 'Θερμοκρασία κρύου νερού' : 'Cold water temperature'}</dt><dd><bdi>{'3–7 °C'}</bdi></dd></div>
+                      <div><dt>{language === 'el' ? 'Θερμοκρασία ζεστού νερού' : 'Hot water temperature'}</dt><dd><bdi>{'77–85 °C'}</bdi></dd></div>
+                      <div><dt>{language === 'el' ? 'Βάρος' : 'Weight'}</dt><dd><bdi>{'16 kg'}</bdi></dd></div>
+                      <div><dt>{language === 'el' ? 'Ισχύς ψύξης' : 'Cooling power'}</dt><dd><bdi>{'100 W'}</bdi></dd></div>
+                    </> : <>
+                      <div><dt>{t('Power supply')}</dt><dd><bdi>{'220 V AC · 50–60 Hz'}</bdi></dd></div>
+                      <div><dt>{t('Cooling and heating power')}</dt><dd><bdi>{'100 W / 450 W (±10%)'}</bdi></dd></div>
+                    </>}
+                  </dl>
+                  {cooler.id !== 'watercare-dwp-sl219' && <p className="catalogue-detail-note"><a href="https://www.ubsin.com/eng/products/WaterPurifier/HotColdWaterPurifier/Water-Purifer-DWP-815T-Feature.asp">{t('Technical specifications')}</a></p>}
+                </>}
+                {cooler.id !== 'watercare-dwp-sl219' && <p className="catalogue-detail-note">{cooler.specs
+                  ? t('Exact hot and cold water outlet temperatures are not listed in the available specifications.')
+                  : t('Tank capacities, outlet temperatures and dimensions are pending supplier confirmation.')}</p>}
+                {cooler.recall && <p className="catalogue-detail-note">{t('A Korean recall notice covers older units of this model. Confirm the serial number and recall status with the supplier before purchasing.')} <a href="https://www.safetykorea.kr/release/certDetail?certNum=HH071984-19001D&amp;certUid=5443012">{t('Recall notice')}</a></p>}
               </>}
-              {cooler.id !== 'watercare-dwp-sl219' && <p className="catalogue-detail-note">{cooler.specs
-                ? t('Exact hot and cold water outlet temperatures are not listed in the available specifications.')
-                : t('Tank capacities, outlet temperatures and dimensions are pending supplier confirmation.')}</p>}
-              {cooler.recall && <p className="catalogue-detail-note">{t('A Korean recall notice covers older units of this model. Confirm the serial number and recall status with the supplier before purchasing.')} <a href="https://www.safetykorea.kr/release/certDetail?certNum=HH071984-19001D&amp;certUid=5443012">{t('Recall notice')}</a></p>}
               {cooler.alternative && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
               {cooler.source && <p className="catalogue-detail-note"><a href={cooler.source}>{t('Puritec product information')}</a></p>}
               <ProductEnquiry model={cooler.name} onEnquire={enquire}/>
