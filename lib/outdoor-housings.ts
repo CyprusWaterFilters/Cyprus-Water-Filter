@@ -1,0 +1,10 @@
+export const outdoorHousings = [
+  ['ecosoft', 'Ecosoft Big 10″ Housing', 'BB10 housing for point-of-entry prefiltration. The set includes a mounting bracket, screws and a wrench.', 'Περίβλημα BB10 για κεντρική προφίλτρανση. Το σετ περιλαμβάνει βάση στήριξης, βίδες και κλειδί.'],
+  ['aquaphor-10', 'Aquaphor Big Blue 10″ Housing', 'Gross 10 housing for cold water and sediment cartridges. Rated flow up to 60 L/min, maximum pressure 6.5 bar.', 'Περίβλημα Gross 10 για κρύο νερό και ανταλλακτικά ιζημάτων. Παροχή έως 60 L/min και μέγιστη πίεση 6,5 bar.'],
+  ['aquaphor-20', 'Aquaphor Big Blue 20″ Housing', 'Gross 20 housing for cold water. Fits sediment or carbon block cartridges. Rated flow up to 60 L/min, maximum pressure 6.5 bar.', 'Περίβλημα Gross 20 για κρύο νερό. Δέχεται ανταλλακτικό ιζημάτων ή συμπαγούς ενεργού άνθρακα. Παροχή έως 60 L/min και μέγιστη πίεση 6,5 bar.'],
+  ['aquafilter-big', 'Aqua Filter Big Blue 10″ Housing', 'Big Blue 10″ housing with a pressure gauge, mounting bracket and pressure relief valve.', 'Περίβλημα Big Blue 10″ με μανόμετρο, βάση στήριξης και βαλβίδα εκτόνωσης πίεσης.'],
+  ['aquafilter', 'Aqua Filter 10″ Housing', 'FHPRN12-3B three-part cold-water housing with brass inserts, ½″ BSP connections and a pressure relief valve.', 'Περίβλημα τριών μερών FHPRN12-3B για κρύο νερό, με ορειχάλκινα ένθετα, συνδέσεις ½″ BSP και βαλβίδα εκτόνωσης πίεσης.'],
+  ['aqua', 'AQUA FP3 9¾″ Housing', 'Italian three-part housing with a blue head and opaque white bowl. Fits 9¾″ cartridges.', 'Ιταλικό περίβλημα τριών μερών με μπλε κεφαλή και αδιαφανές λευκό σώμα, για ανταλλακτικά 9¾″.'],
+  ['sediment-big-blue', 'Sediment Big Blue', 'Polypropylene sediment cartridge for compatible Big Blue housings. Captures suspended particles such as sand and rust.', 'Ανταλλακτικό ιζημάτων πολυπροπυλενίου για συμβατά περιβλήματα Big Blue. Συγκρατεί αιωρούμενα σωματίδια, όπως άμμο και σκουριά.'],
+  ['polyphosphate', 'Πολυφωσφορικό / Polyphosphate', 'Polyphosphate cartridge for a compatible housing, used to help limit limescale buildup.', 'Πολυφωσφορικό ανταλλακτικό για συμβατό περίβλημα, για τον περιορισμό των επικαθίσεων αλάτων.'],
+] as const;
