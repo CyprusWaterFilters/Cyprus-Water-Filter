@@ -30,6 +30,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'pure-ux6-600g': { installation: 590 },
   'avido-smart-pt-2488': { product: 390, installation: 50 },
   'midea-jl2245t-e-iot': { product: 295, installation: 50 },
+  'fountric-qrd21-01e': { product: 395, installation: 50 },
   'watercare-dwp-815t': { product: 390, installation: 50 },
   'watercare-dwp-sl219': { product: 390, installation: 50 },
   'watercare-floor-white': { product: 490, installation: 50 },
@@ -38,6 +39,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
 const coolerGalleries: Partial<Record<string, readonly string[]>> = {
   'avido-smart-pt-2488': ['avido-smart', 'avido-smart-showroom'],
   'midea-jl2245t-e-iot': ['midea-jl2245t', 'midea-jl2245t-angle'],
+  'fountric-qrd21-01e': ['fountric-white', 'fountric-black'],
   'watercare-dwp-815t': ['815t-colours', '815t-kitchen'],
   'watercare-floor-white': ['dwt-2023-front', 'floor-white'],
 };
@@ -602,7 +604,12 @@ fx && <dl className="catalogue-detail-specs">
                 {!slug && cooler.id === 'watercare-dwp-sl219' && <img src="/images/water-coolers/sl219-black.webp" alt="WaterCare DWP-SL219 Black" loading="lazy"/>}
               </div>,
               <>
-                {cooler.id === 'midea-jl2245t-e-iot' ? <>
+                {cooler.id === 'fountric-qrd21-01e' ? <>
+                  <p>{language === 'el'
+                    ? 'Επιτραπέζιος διανομέας ζεστού και κρύου νερού με απευθείας σύνδεση στην παροχή. Η έκδοση UF συνδυάζει φίλτρο άνθρακα, μεμβράνη υπερδιήθησης και φίλτρο PAC.'
+                    : 'Mains-connected countertop dispenser for hot and cold water. The UF version combines carbon filtration, an ultrafiltration membrane and a PAC filter.'}</p>
+                  <p className="catalogue-detail-note"><a href="https://www.arimec.eu/wp-content/uploads/2026/04/pricelist_waterdisp.pdf">{t('Technical specifications')}</a></p>
+                </> : cooler.id === 'midea-jl2245t-e-iot' ? <>
                   <p>{language === 'el'
                     ? 'Επιτραπέζιος διανομέας που συνδέεται στην παροχή νερού και διαθέτει κρύο, ζεστό και νερό θερμοκρασίας δωματίου. Διαθέτει Wi‑Fi, οθόνη αφής, λειτουργία ECO, παιδικό κλείδωμα και αυτόματο καθαρισμό.'
                     : 'Countertop dispenser that connects to the water supply and serves cold, hot and room-temperature water. Features include Wi-Fi, touch controls, ECO mode, a child lock and automatic cleaning.'}</p>
