@@ -246,6 +246,7 @@
 .water-cooler-media { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; background: white; }
 .product-profile:has(.water-cooler-gallery) { grid-template-columns: minmax(0, 1fr); }
 .water-cooler-gallery {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.5rem, 2vw, 1.5rem);
