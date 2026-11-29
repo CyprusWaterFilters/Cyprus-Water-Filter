@@ -608,7 +608,19 @@ fx && <dl className="catalogue-detail-specs">
                   <p>{language === 'el'
                     ? 'Επιτραπέζιος διανομέας ζεστού και κρύου νερού με απευθείας σύνδεση στην παροχή. Η έκδοση UF συνδυάζει φίλτρο άνθρακα, μεμβράνη υπερδιήθησης και φίλτρο PAC.'
                     : 'Mains-connected countertop dispenser for hot and cold water. The UF version combines carbon filtration, an ultrafiltration membrane and a PAC filter.'}</p>
-                  <p className="catalogue-detail-note"><a href="https://www.arimec.eu/wp-content/uploads/2026/04/pricelist_waterdisp.pdf">{t('Technical specifications')}</a></p>
+                  <p>{language === 'el'
+                    ? 'Οθόνη αφής για ρύθμιση της θερμοκρασίας ζεστού και κρύου νερού, επιλογή ενός ποτηριού ή συνεχούς ροής και ειδοποίηση αλλαγής φίλτρων. Η ψύξη γίνεται με συμπιεστή.'
+                    : 'Touch controls for hot and cold water temperature, single-glass or continuous dispensing, and a filter-change reminder. Cooling uses a compressor.'}</p>
+                  <dl className="catalogue-detail-specs">
+                    <div><dt>{language === 'el' ? 'Διαστάσεις' : 'Dimensions'}</dt><dd><bdi>{'220 × 400 × 470 mm'}</bdi></dd></div>
+                    <div><dt>{language === 'el' ? 'Απόδοση ψύξης' : 'Cooling capacity'}</dt><dd><bdi>{'2 L/h'}</bdi></dd></div>
+                    <div><dt>{language === 'el' ? 'Απόδοση θέρμανσης' : 'Heating capacity'}</dt><dd><bdi>{'5 L/h'}</bdi></dd></div>
+                    <div><dt>{t('Cooling and heating power')}</dt><dd><bdi>{'100 W / 420 W'}</bdi></dd></div>
+                  </dl>
+                  <p className="catalogue-detail-note">{language === 'el'
+                    ? 'Οι χωρητικότητες των δεξαμενών και το ακριβές εύρος θερμοκρασιών εκκρεμούν για επιβεβαίωση από τον προμηθευτή.'
+                    : 'Tank volumes and exact temperature ranges are pending supplier confirmation.'}</p>
+                  <p className="catalogue-detail-note"><a href="https://www.fountric.net/product/countertop-smart-water-purifier/3-stage-filtration-compressor-cooling-sensor-touch-screen-tabletop-smart-water-purifier.html">{t('Technical specifications')}</a></p>
                 </> : cooler.id === 'midea-jl2245t-e-iot' ? <>
                   <p>{language === 'el'
                     ? 'Επιτραπέζιος διανομέας που συνδέεται στην παροχή νερού και διαθέτει κρύο, ζεστό και νερό θερμοκρασίας δωματίου. Διαθέτει Wi‑Fi, οθόνη αφής, λειτουργία ECO, παιδικό κλείδωμα και αυτόματο καθαρισμό.'
