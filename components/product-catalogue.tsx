@@ -13,12 +13,14 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ecosoftSofteners, waterSofteners } from '@/lib/water-softeners';
 import { waterCoolers } from '@/lib/water-coolers';
+import { showerFilters, showerFilterPrice } from '@/lib/shower-filters';
 import { outdoorHousings } from '@/lib/outdoor-housings';
 import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
 import { defaultFilters, isStandaloneRange, readFilters, filterProducts, type CatalogueFilters } from '@/lib/catalogue';
 
 const productPrices: Partial<Record<string, { installation: number; maintenance?: number; product?: number }>> = {
+  ...Object.fromEntries(showerFilters.map(({ id }) => [id, showerFilterPrice])),
   'fx-10': { installation: 240 },
   'hf2-10': { installation: 220 },
   [productSlug(platinumWasser.model)]: { installation: 550, maintenance: 120 },
@@ -260,6 +262,9 @@ fx && <dl className="catalogue-detail-specs">
   const visibleThreeStage = threeStagePlusVariants.filter(({ variant, model }) =>
     filters.range === 'all' && filters.size === 'all' &&
     `Three Stage Plus ${variant} ${model}`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+  const visibleShowerFilters = showerFilters.filter(({ id, name }) =>
+    slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
+      `${name} shower filters φίλτρα μπάνιου φίλτρο ντους`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
   const visibleOutdoor = outdoorHousings.filter(([image, name]) =>
     slug ? slug === `outdoor-${image}` : filters.range === 'all' && filters.size === 'all' &&
       name.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
@@ -272,8 +277,8 @@ fx && <dl className="catalogue-detail-specs">
   const visibleCoolers = waterCoolers.filter(({ id, name }) =>
     slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
       `${name} water cooler dispenser ψύκτες νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
-  const visibleCount = visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
-  const totalCount = waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
+  const visibleCount = visibleShowerFilters.length + visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
+  const totalCount = showerFilters.length + waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
   const hasOtherOsmosis = otherOsmosisCards.some(Boolean);
   const active = filters.range !== 'all' || filters.size !== 'all' || filters.query !== '';
   return <>
@@ -373,7 +378,7 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
-      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
+      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0 && visibleShowerFilters.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
         <section className={slug ? undefined : "catalogue-browser"} id="reverse-osmosis" aria-labelledby={slug ? undefined : "reverse-osmosis-title"}>
           {!slug && <div className="catalogue-browser-heading">
             <h2 id="reverse-osmosis-title">{t('Reverse osmosis water filters')}</h2>
@@ -504,6 +509,26 @@ fx && <dl className="catalogue-detail-specs">
         </section>
       )}
       </>}
+      {visibleShowerFilters.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
+        id="shower-filters" aria-labelledby={slug ? undefined : 'shower-filters-title'}>
+        {!slug && <div className="catalogue-browser-heading">
+          <h2 id="shower-filters-title">{language === 'el' ? 'Φίλτρα μπάνιου' : 'Shower Filters'}</h2>
+        </div>}
+        <div className={slug ? undefined : 'catalogue-grid'}>
+          {visibleShowerFilters.map(({ id, name }) => renderCard(id, name,
+            <div className="water-cooler-media">
+              <img src={`/images/shower-filters/${id}.webp`} alt={name} loading={slug ? 'eager' : 'lazy'}/>
+            </div>,
+            <>
+              <p className="text-sm font-medium">
+                {language === 'el' ? 'Ανταλλακτικό φίλτρο' : 'Replacement cartridge'}{' · '}
+                <bdi>{euro.format(showerFilterPrice.replacement)}</bdi>
+              </p>
+              <ProductEnquiry model={name} onEnquire={enquire}/>
+            </>,
+          ))}
+        </div>
+      </section>}
       {visibleOutdoor.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
         id="outdoor-filter-housings" aria-labelledby={slug ? undefined : 'outdoor-title'}>
         {!slug && <div className="catalogue-browser-heading">
