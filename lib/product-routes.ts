@@ -1,3 +1,4 @@
+import { showerFilters } from './shower-filters';
 import { waterCoolers } from './water-coolers';
 import { ecosoftSofteners, waterSofteners } from './water-softeners';
 import { outdoorHousings } from './outdoor-housings';
@@ -9,6 +10,7 @@ export function productSlug(model: string) {
 
 export const productRoutes: Record<string, string> = {
   ...Object.fromEntries([...waterSofteners, ...ecosoftSofteners].map(({ id, name }) => [id, name])),
+  ...Object.fromEntries(showerFilters.map(({ id, name }) => [id, name])),
   ...Object.fromEntries(waterCoolers.map(({ id, name }) => [id, name])),
   ...Object.fromEntries(outdoorHousings.map(([image, name]) => [`outdoor-${image}`, name])),
   ...Object.fromEntries(products.map(({ model }) => [productSlug(model), model])),
