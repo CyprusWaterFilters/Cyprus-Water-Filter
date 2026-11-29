@@ -30,6 +30,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'pure-ux6-600g': { installation: 590 },
   'avido-smart-pt-2488': { product: 390, installation: 50 },
   'watercare-dwp-815t': { product: 390, installation: 50 },
+  'watercare-dwp-sl219': { product: 390, installation: 50 },
   'watercare-floor-white': { product: 490, installation: 50 },
 };
 
