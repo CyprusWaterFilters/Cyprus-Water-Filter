@@ -170,3 +170,22 @@
   .water-hero *, .water-hero-scene img { animation: none; transition: none; }
 }
 
+
+.water-hero h1.water-hero-brand {
+  background: none;
+  filter: none;
+}
+
+.water-hero-brand img {
+  display: block;
+  width: min(100%, 25rem);
+  height: auto;
+  border-radius: .75rem;
+}
+
+@media (max-width: 56rem) {
+  .water-hero-brand img {
+    width: min(100%, 20rem);
+    margin-inline: auto;
+  }
+}
