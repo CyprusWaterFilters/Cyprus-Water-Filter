@@ -26,7 +26,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'three-stage-plus-2': { installation: 190, maintenance: 80 },
   'reverse-osmosis-system': { installation: 380, maintenance: 100 },
   'ecosoft-standard-pro': { installation: 490, maintenance: 100 },
-  'ecosoft-absolute': { installation: 550, maintenance: 120 },
+  'ecosoft-absolute': { installation: 580, maintenance: 120 },
   'pure-ux6-600g': { installation: 590 },
   'avido-smart-pt-2488': { product: 390, installation: 50 },
   'midea-jl2245t-e-iot': { product: 295, installation: 50 },
