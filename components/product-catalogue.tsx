@@ -576,11 +576,16 @@ fx && <dl className="catalogue-detail-specs">
         </div>}
         <div className={slug ? undefined : 'catalogue-grid'}>
           {visibleCoolers.map(cooler => renderCard(cooler.id, cooler.name,
-            <div className={!slug && cooler.id === 'watercare-dwp-sl219' ? "water-cooler-media grid-cols-2" : "water-cooler-media"}>
+            <div className={slug && cooler.id === 'avido-smart-pt-2488' ? 'water-cooler-gallery'
+              : !slug && cooler.id === 'watercare-dwp-sl219' ? 'water-cooler-media grid-cols-2' : 'water-cooler-media'}>
               {cooler.id.startsWith('watercare-') && <span className="water-cooler-origin" lang="en" dir="ltr">{'Made in Korea'}</span>}
               <img className={cooler.image === '816sd' ? 'water-cooler-catalogue-crop' : undefined}
                 src={`/images/water-coolers/${cooler.image}.webp`} alt={cooler.name} loading={slug ? 'eager' : 'lazy'}/>
               {!slug && cooler.id === 'watercare-dwp-sl219' && <img src="/images/water-coolers/sl219-black.webp" alt="WaterCare DWP-SL219 Black" loading="lazy"/>}
+              {slug && cooler.id === 'avido-smart-pt-2488' && <img
+                src={`/images/water-coolers/${cooler.alternative}.webp`}
+                alt={language === 'el' ? 'Ψύκτες AVIDO σε λευκό και μαύρο στον εκθεσιακό χώρο' : 'White and black AVIDO dispensers in the showroom'}
+                loading="eager"/>}
             </div>,
             <>
               {cooler.id === 'avido-smart-pt-2488' ? <>
@@ -635,7 +640,7 @@ fx && <dl className="catalogue-detail-specs">
                   : t('Tank capacities, outlet temperatures and dimensions are pending supplier confirmation.')}</p>}
                 {cooler.recall && <p className="catalogue-detail-note">{t('A Korean recall notice covers older units of this model. Confirm the serial number and recall status with the supplier before purchasing.')} <a href="https://www.safetykorea.kr/release/certDetail?certNum=HH071984-19001D&amp;certUid=5443012">{t('Recall notice')}</a></p>}
               </>}
-              {cooler.alternative && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
+              {cooler.alternative && cooler.id !== 'avido-smart-pt-2488' && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
               {cooler.source && <p className="catalogue-detail-note"><a href={cooler.source}>{t('Puritec product information')}</a></p>}
               <ProductEnquiry model={cooler.name} onEnquire={enquire}/>
             </>,

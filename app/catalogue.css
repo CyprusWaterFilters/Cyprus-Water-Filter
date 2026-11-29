@@ -244,6 +244,21 @@
 .product-tile { scroll-margin-top: 6rem; }
 
 .water-cooler-media { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; background: white; }
+.product-profile:has(.water-cooler-gallery) { grid-template-columns: minmax(0, 1fr); }
+.water-cooler-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 2vw, 1.5rem);
+}
+.water-cooler-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 34rem;
+  object-fit: contain;
+  border-radius: .75rem;
+  background: #f7faf8;
+}
 .water-cooler-media img { width: 100%; height: 100%; min-height: 0; max-height: 34rem; padding: 2rem .75rem .5rem; object-fit: contain; }
 .water-cooler-origin { position: absolute; z-index: 1; inset-block-start: .65rem; inset-inline-start: .65rem; padding: .25rem .5rem; border-radius: .35rem; background: #e4f1eb; color: #134732; font-size: .75rem; font-weight: 700; }
 .water-cooler-catalogue-crop { object-view-box: inset(25% 46% 55% 7%); }
