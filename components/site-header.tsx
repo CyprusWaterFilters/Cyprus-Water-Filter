@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Droplets, MessageCircle } from 'lucide-react';
 import { useLanguage, LanguageSwitcher } from './language-provider';
 import { business } from '@/lib/business';
-import { BrandName } from './brand-name';
 export function SiteHeader({ onEnquire, productsPage = false, certificatesPage = false }: { onEnquire: (subject: string) => void; productsPage?: boolean; certificatesPage?: boolean }) {
   const { t, language } = useLanguage();
   const homeLink = productsPage || certificatesPage ? '/?lang=' + language : '';
@@ -66,7 +65,7 @@ export function SiteHeader({ onEnquire, productsPage = false, certificatesPage =
       <a className="skip-link" href="#main">{t("Skip to content")}</a>
       <div className="announcement">{t("Commercial-grade filtration. Made for home.")} <Droplets size={14}/></div>
       <header className="header" ref={header} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false); }}>
-        <a className="wordmark" href={`/?lang=${language}`} aria-label={`${business.name} · ${t('Home')}`}><Droplets strokeWidth={1.8}/><BrandName/></a>
+        <a className="wordmark header-brand" href={`/?lang=${language}`} aria-label={`${business.name} · ${t('Home')}`}><img src="/images/water-filter-systems-hero.webp" width={960} height={500} alt="Water Filter Systems"/><span lang="en">{'IN CYPRUS'}</span></a>
         <nav ref={navigation} id="main-navigation" aria-label={t("Main navigation")} className={menu ? 'nav open' : 'nav'} onPointerOver={event => { if (event.target instanceof Element) highlightLink(event.target.closest('a')); }} onPointerLeave={restoreHighlight} onFocusCapture={event => { if (event.target instanceof Element) highlightLink(event.target.closest('a')); }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) highlightLink(navigation.current?.querySelector('a[aria-current="page"]') || null); }}>
           <a href={`${homeLink}#why`} onClick={() => setMenu(false)}><span>{t("Why filtered water")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a><a href={`/products?lang=${language}`} aria-current={productsPage ? "page" : undefined} onClick={() => setMenu(false)}><span>{t("Our filters")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a><a href={`/certificates?lang=${language}`} aria-current={certificatesPage ? "page" : undefined} onClick={() => setMenu(false)}><span>{t("Certificates")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a><a href={`${homeLink}#how`} onClick={() => setMenu(false)}><span>{t("How it works")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a>
           <div className="mobile-nav-contact">
