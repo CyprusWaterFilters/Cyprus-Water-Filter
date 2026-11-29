@@ -29,6 +29,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'ecosoft-absolute': { installation: 550, maintenance: 120 },
   'pure-ux6-600g': { installation: 590 },
   'avido-smart-pt-2488': { product: 390, installation: 50 },
+  'midea-jl2245t-e-iot': { product: 295, installation: 50 },
   'watercare-dwp-815t': { product: 390, installation: 50 },
   'watercare-dwp-sl219': { product: 390, installation: 50 },
   'watercare-floor-white': { product: 490, installation: 50 },
@@ -36,6 +37,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
 
 const coolerGalleries: Partial<Record<string, readonly string[]>> = {
   'avido-smart-pt-2488': ['avido-smart', 'avido-smart-showroom'],
+  'midea-jl2245t-e-iot': ['midea-jl2245t', 'midea-jl2245t-angle'],
   'watercare-dwp-815t': ['815t-colours', '815t-kitchen'],
   'watercare-floor-white': ['dwt-2023-front', 'floor-white'],
 };
@@ -600,7 +602,24 @@ fx && <dl className="catalogue-detail-specs">
                 {!slug && cooler.id === 'watercare-dwp-sl219' && <img src="/images/water-coolers/sl219-black.webp" alt="WaterCare DWP-SL219 Black" loading="lazy"/>}
               </div>,
               <>
-                {cooler.id === 'avido-smart-pt-2488' ? <>
+                {cooler.id === 'midea-jl2245t-e-iot' ? <>
+                  <p>{language === 'el'
+                    ? 'Επιτραπέζιος διανομέας που συνδέεται στην παροχή νερού και διαθέτει κρύο, ζεστό και νερό θερμοκρασίας δωματίου. Διαθέτει Wi‑Fi, οθόνη αφής, λειτουργία ECO, παιδικό κλείδωμα και αυτόματο καθαρισμό.'
+                    : 'Countertop dispenser that connects to the water supply and serves cold, hot and room-temperature water. Features include Wi-Fi, touch controls, ECO mode, a child lock and automatic cleaning.'}</p>
+                  <p>{language === 'el'
+                    ? 'Φίλτρα PAC και UF&C (υπερδιήθηση και άνθρακας), λυχνία UV‑LED και ένδειξη αλλαγής φίλτρων.'
+                    : 'PAC and UF&C filtration (ultrafiltration and carbon), a UV LED and a filter replacement indicator.'}</p>
+                  <dl className="catalogue-detail-specs">
+                    <div><dt>{t('Width')}</dt><dd><bdi>{'260 mm'}</bdi></dd></div>
+                    <div><dt>{t('Height')}</dt><dd><bdi>{'433 mm'}</bdi></dd></div>
+                    <div><dt>{t('Depth')}</dt><dd><bdi>{'445 mm'}</bdi></dd></div>
+                    <div><dt>{language === 'el' ? 'Δεξαμενές κρύου / ζεστού' : 'Cold / hot tanks'}</dt><dd><bdi>{'2 L / 1 L'}</bdi></dd></div>
+                    <div><dt>{language === 'el' ? 'Απόδοση ψύξης' : 'Cooling capacity'}</dt><dd><bdi>{'2.5 L/h (≤10 °C)'}</bdi></dd></div>
+                    <div><dt>{language === 'el' ? 'Απόδοση θέρμανσης' : 'Heating capacity'}</dt><dd><bdi>{'4 L/h (≥85 °C)'}</bdi></dd></div>
+                    <div><dt>{language === 'el' ? 'Επιλογές ποσότητας' : 'Volume presets'}</dt><dd><bdi>{'180 / 450 mL'}</bdi></dd></div>
+                  </dl>
+                  <p className="catalogue-detail-note"><a href="https://www.midea.com/content/dam/midea-aem/it/purificatori-d%27acqua/jl2245t-e-iot/Manuale-Utente-T2.pdf">{t('Technical specifications')}</a></p>
+                </> : cooler.id === 'avido-smart-pt-2488' ? <>
                   <p>{language === 'el'
                     ? 'Επιτραπέζιος ψύκτης με απευθείας σύνδεση στην παροχή νερού. Διαθέτει οθόνη αφής για επιλογή θερμοκρασίας και ποσότητας, παιδική ασφάλεια για το ζεστό νερό και ένδειξη αλλαγής φίλτρων.'
                     : 'Countertop dispenser that connects to the water supply. The touchscreen controls temperature and serving volume, with a child lock for hot water and filter replacement alerts.'}</p>

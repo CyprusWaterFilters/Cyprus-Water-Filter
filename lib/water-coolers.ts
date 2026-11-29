@@ -6,4 +6,5 @@ export const waterCoolers = [
   { id: 'watercare-dwp-sl219', name: 'WaterCare DWP-SL219', image: 'sl219-white', alternative: 'sl219-black', source: puritec + '190', type: 'countertop', recall: false, filtration: false, specs: { width: 220, height: 430, depth: 460, cold: '3.8 L', hot: '1.5 L' } },
   { id: 'watercare-floor-white', name: 'WaterCare DWT 2023', image: 'floor-white', alternative: null, source: null, type: 'floor', recall: false, filtration: true, specs: { width: 390, height: 1220, depth: 385, cold: '10 L', hot: '7 L' } },
   { id: 'avido-smart-pt-2488', name: 'AVIDO Smart PT-2488', image: 'avido-smart', alternative: 'avido-smart-showroom', source: null, type: 'countertop', recall: false, filtration: false, specs: null },
+  { id: 'midea-jl2245t-e-iot', name: 'Midea JL2245T-E-IOT', image: 'midea-jl2245t', alternative: null, source: null, type: 'countertop', recall: false, filtration: false, specs: null },
 ] as const;
