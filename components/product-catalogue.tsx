@@ -18,7 +18,7 @@ import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
 import { defaultFilters, isStandaloneRange, readFilters, filterProducts, type CatalogueFilters } from '@/lib/catalogue';
 
-const productPrices: Partial<Record<string, { installation: number; maintenance?: number }>> = {
+const productPrices: Partial<Record<string, { installation: number; maintenance?: number; product?: number }>> = {
   'fx-10': { installation: 240 },
   'hf2-10': { installation: 220 },
   [productSlug(platinumWasser.model)]: { installation: 550, maintenance: 120 },
@@ -28,6 +28,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'ecosoft-standard-pro': { installation: 490, maintenance: 100 },
   'ecosoft-absolute': { installation: 550, maintenance: 120 },
   'pure-ux6-600g': { installation: 590 },
+  'avido-smart-pt-2488': { product: 390, installation: 50 },
 };
 
 const threeStagePlusVariants = [
@@ -167,6 +168,7 @@ fx && <dl className="catalogue-detail-specs">
   function renderPrice(id: string, includeMaintenance = false) {
     const price = productPrices[id];
     if (!price) return null;
+    if (price.product !== undefined) return <p className="product-price">{euro.format(price.product)}</p>;
 
     const formatted = euro.format(price.installation);
     const installation = language === 'el' && (id === 'fx-10' || id === 'hf2-10')
@@ -606,6 +608,10 @@ fx && <dl className="catalogue-detail-specs">
                   ? 'Άμεση θέρμανση. Η έκδοση UF συνδυάζει φίλτρο ιζημάτων και ενεργού άνθρακα, μεμβράνη υπερδιήθησης με ίνες ενεργού άνθρακα και UV-C.'
                   : 'Instant heating. The UF configuration combines a sediment and carbon filter, an ultrafiltration membrane with activated carbon fibre, and UV-C.'}</p>
                 <p className="catalogue-detail-note"><a href="https://www.avidowater.com/wp-content/uploads/2025/11/Avido-PT-2488-Manual.pdf">{t('Technical specifications')}</a></p>
+                <p className="text-sm font-medium">
+                  {language === 'el' ? 'Εγκατάσταση' : 'Installation'}{' · '}
+                  <bdi>{euro.format(productPrices[cooler.id]!.installation)}</bdi>
+                </p>
               </> : <>
                 <p>{cooler.type === 'countertop'
                   ? t('Countertop dispenser with separate hot and cold water taps.')
