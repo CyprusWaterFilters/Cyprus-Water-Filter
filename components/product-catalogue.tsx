@@ -18,7 +18,7 @@ import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
 import { defaultFilters, isStandaloneRange, readFilters, filterProducts, type CatalogueFilters } from '@/lib/catalogue';
 
-const productPrices: Partial<Record<string, { installation: number; maintenance?: number }>> = {
+const productPrices: Partial<Record<string, { installation: number; maintenance?: number; product?: number }>> = {
   'fx-10': { installation: 240 },
   'hf2-10': { installation: 220 },
   [productSlug(platinumWasser.model)]: { installation: 550, maintenance: 120 },
@@ -28,6 +28,7 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'ecosoft-standard-pro': { installation: 490, maintenance: 100 },
   'ecosoft-absolute': { installation: 550, maintenance: 120 },
   'pure-ux6-600g': { installation: 590 },
+  'avido-smart-pt-2488': { product: 390, installation: 50 },
 };
 
 const threeStagePlusVariants = [
@@ -167,6 +168,7 @@ fx && <dl className="catalogue-detail-specs">
   function renderPrice(id: string, includeMaintenance = false) {
     const price = productPrices[id];
     if (!price) return null;
+    if (price.product !== undefined) return <p className="product-price">{euro.format(price.product)}</p>;
 
     const formatted = euro.format(price.installation);
     const installation = language === 'el' && (id === 'fx-10' || id === 'hf2-10')
@@ -576,11 +578,16 @@ fx && <dl className="catalogue-detail-specs">
         </div>}
         <div className={slug ? undefined : 'catalogue-grid'}>
           {visibleCoolers.map(cooler => renderCard(cooler.id, cooler.name,
-            <div className={!slug && cooler.id === 'watercare-dwp-sl219' ? "water-cooler-media grid-cols-2" : "water-cooler-media"}>
+            <div className={slug && cooler.id === 'avido-smart-pt-2488' ? 'water-cooler-gallery'
+              : !slug && cooler.id === 'watercare-dwp-sl219' ? 'water-cooler-media grid-cols-2' : 'water-cooler-media'}>
               {cooler.id.startsWith('watercare-') && <span className="water-cooler-origin" lang="en" dir="ltr">{'Made in Korea'}</span>}
               <img className={cooler.image === '816sd' ? 'water-cooler-catalogue-crop' : undefined}
                 src={`/images/water-coolers/${cooler.image}.webp`} alt={cooler.name} loading={slug ? 'eager' : 'lazy'}/>
               {!slug && cooler.id === 'watercare-dwp-sl219' && <img src="/images/water-coolers/sl219-black.webp" alt="WaterCare DWP-SL219 Black" loading="lazy"/>}
+              {slug && cooler.id === 'avido-smart-pt-2488' && <img
+                src={`/images/water-coolers/${cooler.alternative}.webp`}
+                alt={language === 'el' ? 'Ψύκτες AVIDO σε λευκό και μαύρο στον εκθεσιακό χώρο' : 'White and black AVIDO dispensers in the showroom'}
+                loading="eager"/>}
             </div>,
             <>
               {cooler.id === 'avido-smart-pt-2488' ? <>
@@ -601,6 +608,10 @@ fx && <dl className="catalogue-detail-specs">
                   ? 'Άμεση θέρμανση. Η έκδοση UF συνδυάζει φίλτρο ιζημάτων και ενεργού άνθρακα, μεμβράνη υπερδιήθησης με ίνες ενεργού άνθρακα και UV-C.'
                   : 'Instant heating. The UF configuration combines a sediment and carbon filter, an ultrafiltration membrane with activated carbon fibre, and UV-C.'}</p>
                 <p className="catalogue-detail-note"><a href="https://www.avidowater.com/wp-content/uploads/2025/11/Avido-PT-2488-Manual.pdf">{t('Technical specifications')}</a></p>
+                <p className="text-sm font-medium">
+                  {language === 'el' ? 'Εγκατάσταση' : 'Installation'}{' · '}
+                  <bdi>{euro.format(productPrices[cooler.id]!.installation)}</bdi>
+                </p>
               </> : <>
                 <p>{cooler.type === 'countertop'
                   ? t('Countertop dispenser with separate hot and cold water taps.')
@@ -635,7 +646,7 @@ fx && <dl className="catalogue-detail-specs">
                   : t('Tank capacities, outlet temperatures and dimensions are pending supplier confirmation.')}</p>}
                 {cooler.recall && <p className="catalogue-detail-note">{t('A Korean recall notice covers older units of this model. Confirm the serial number and recall status with the supplier before purchasing.')} <a href="https://www.safetykorea.kr/release/certDetail?certNum=HH071984-19001D&amp;certUid=5443012">{t('Recall notice')}</a></p>}
               </>}
-              {cooler.alternative && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
+              {cooler.alternative && cooler.id !== 'avido-smart-pt-2488' && <img className="product-secondary-image" src={`/images/water-coolers/${cooler.alternative}.webp`} alt={cooler.name} loading="lazy"/>}
               {cooler.source && <p className="catalogue-detail-note"><a href={cooler.source}>{t('Puritec product information')}</a></p>}
               <ProductEnquiry model={cooler.name} onEnquire={enquire}/>
             </>,
