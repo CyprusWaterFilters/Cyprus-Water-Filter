@@ -13,6 +13,7 @@ import './desktop-navigation.css';
 import './footer.css';
 import './certificates.css';
 import './brand.css';
+import './blog.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

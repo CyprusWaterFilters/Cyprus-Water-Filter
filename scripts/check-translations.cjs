@@ -22,7 +22,7 @@ for (const language of ['en', 'el', 'ru', 'he', 'ar']) {
 }
 assert.equal(isLanguage('de'), false);
 assert.equal(translate('el', 'FX-10'), 'FX-10');
-for (const file of ['app/page.tsx', 'components/support-sections.tsx', 'components/product-enquiry.tsx', 'components/product-catalogue.tsx', 'components/site-header.tsx', 'components/site-footer.tsx', 'components/enquiry-dialog.tsx', 'lib/products.ts']) {
+for (const file of ['app/page.tsx', 'components/support-sections.tsx', 'components/product-enquiry.tsx', 'components/product-catalogue.tsx', 'components/site-header.tsx', 'components/site-footer.tsx', 'components/enquiry-dialog.tsx', 'components/blog-shell.tsx', 'components/blog-listing.tsx', 'components/blog-article.tsx', 'lib/products.ts']) {
   const ast = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const translatedProperties = ['label', 'description', 'detail', 'purpose', 'topic', 'question', 'answer', 'action', 'enquiry'];
   function visit(node) {
