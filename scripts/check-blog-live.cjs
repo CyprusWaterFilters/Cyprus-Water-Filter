@@ -4,7 +4,9 @@ const fs = require('node:fs');
 
 const base = new URL(process.argv[2] || 'http://localhost:3000');
 const canonicalBase = 'https://www.filterwatercy.com';
-const post = JSON.parse(fs.readFileSync('content/blog/choosing-a-water-filter.json', 'utf8'));
+const slug = process.argv[3] || 'choosing-a-water-filter';
+assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const post = JSON.parse(fs.readFileSync(`content/blog/${slug}.json`, 'utf8'));
 const articlePath = `/blog/${post.slug}`;
 const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map(([tag]) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), decode(value)])));

@@ -38,6 +38,9 @@ npm run build
 ```
 
 After starting the production build with `npm run start`, run `node scripts/check-blog-live.cjs http://localhost:3000`. The same check accepts the public production origin to verify both article languages, metadata, hreflang, schema, images, internal links, WhatsApp, listing, sitemap and missing-article responses after deployment.
+To check another article, append its slug: `node scripts/check-blog-live.cjs https://www.filterwatercy.com when-to-replace-water-filter-cartridges`.
+
+The cartridge replacement guide follows model-specific manufacturer instructions rather than giving a universal replacement interval. General maintenance and water-appearance context was checked against the CDC's [filter selection guidance](https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html); equipment identification follows the existing product catalogue.
 
 The blog check validates all JSON posts (including drafts), required fields, dates, local images, sorting, draft exclusion and sitemap coverage. The build catches content errors too.
 
