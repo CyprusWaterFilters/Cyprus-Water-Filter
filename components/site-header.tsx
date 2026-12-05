@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Droplets, MessageCircle } from 'lucide-react';
 import { useLanguage, LanguageSwitcher } from './language-provider';
 import { business } from '@/lib/business';
-export function SiteHeader({ onEnquire, productsPage = false, certificatesPage = false }: { onEnquire: (subject: string) => void; productsPage?: boolean; certificatesPage?: boolean }) {
+export function SiteHeader({ onEnquire, productsPage = false, certificatesPage = false, blogPage = false }: { onEnquire: (subject: string) => void; productsPage?: boolean; certificatesPage?: boolean; blogPage?: boolean }) {
   const { t, language } = useLanguage();
-  const homeLink = productsPage || certificatesPage ? '/?lang=' + language : '';
+  const homeLink = productsPage || certificatesPage || blogPage ? '/?lang=' + language : '';
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -31,7 +31,7 @@ export function SiteHeader({ onEnquire, productsPage = false, certificatesPage =
     const observer = new ResizeObserver(restoreHighlight);
     observer.observe(navigation.current);
     return () => observer.disconnect();
-  }, [language, productsPage, certificatesPage]);
+  }, [language, productsPage, certificatesPage, blogPage]);
   useEffect(() => {
     const mobile = window.matchMedia('(max-width: 64rem)');
     const updateNavigation = () => {
@@ -68,6 +68,7 @@ export function SiteHeader({ onEnquire, productsPage = false, certificatesPage =
         <a className="wordmark header-brand" href={`/?lang=${language}`} aria-label={`${business.name} · ${t('Home')}`}><img src="/images/water-filter-systems-hero.webp" width={960} height={500} alt="Water Filter Systems"/><span lang="en">{'IN CYPRUS'}</span></a>
         <nav ref={navigation} id="main-navigation" aria-label={t("Main navigation")} className={menu ? 'nav open' : 'nav'} onPointerOver={event => { if (event.target instanceof Element) highlightLink(event.target.closest('a')); }} onPointerLeave={restoreHighlight} onFocusCapture={event => { if (event.target instanceof Element) highlightLink(event.target.closest('a')); }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) highlightLink(navigation.current?.querySelector('a[aria-current="page"]') || null); }}>
           <a href={`${homeLink}#why`} onClick={() => setMenu(false)}><span>{t("Why filtered water")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a><a href={`/products?lang=${language}`} aria-current={productsPage ? "page" : undefined} onClick={() => setMenu(false)}><span>{t("Our filters")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a><a href={`/certificates?lang=${language}`} aria-current={certificatesPage ? "page" : undefined} onClick={() => setMenu(false)}><span>{t("Certificates")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a><a href={`${homeLink}#how`} onClick={() => setMenu(false)}><span>{t("How it works")}</span><ArrowUpRight className="nav-link-arrow" size={20} aria-hidden="true"/></a>
+          <a href={`/blog?lang=${language}`} aria-current={blogPage ? 'page' : undefined} onClick={() => setMenu(false)}><span>{t('Blog')}</span></a>
           <div className="mobile-nav-contact">
             <button className="mobile-nav-whatsapp" onClick={() => { setMenu(false); onEnquire(t('a water filter for my home')); }}>
               <MessageCircle size={20} aria-hidden="true"/>

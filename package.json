@@ -12,7 +12,8 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "check:catalogue": "node scripts/check-catalogue.cjs",
-    "check:translations": "node scripts/check-translations.cjs"
+    "check:translations": "node scripts/check-translations.cjs",
+    "check:blog": "node scripts/check-blog.cjs"
   },
   "dependencies": {
     "react": "19.2.6",

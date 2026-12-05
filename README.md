@@ -24,7 +24,11 @@ Framework preset: Next.js. Build command: `npm run build`. Install command: `npm
 
 The source includes the homepage, product catalogue, certificates page, translations, all product imagery, hero videos, and certificate images. Cloudflare/Vinext build configuration has been replaced with standard Next.js configuration.
 
-Configure the public business name, WhatsApp number, and service area in `lib/business.ts`. The WhatsApp number is currently blank. See `REVIEW-NOTES.md` and `HF2-IMAGE-NOTES.md` for the existing product and launch notes. Search indexing remains disabled in the existing site metadata.
+Configure the public business name, WhatsApp number, and service area in `lib/business.ts`. See `REVIEW-NOTES.md` and `HF2-IMAGE-NOTES.md` for the existing product and launch notes.
+
+## Blog publishing
+
+The `/blog` listing and `/blog/[slug]` articles share the existing site navigation and five-language selector. Add posts using the [publishing guide](docs/BLOG-PUBLISHING.md) and [post template](docs/blog-post.template.json). Drafts stay out of public routes and the sitemap. Run `npm run check:blog` before review.
 
 ## Preview and release workflow
 

@@ -1,0 +1,22 @@
+{
+  "slug": "your-article-slug",
+  "status": "draft",
+  "publishedAt": "2026-12-05",
+  "category": "Water Filters in Cyprus",
+  "image": "/images/water-hero.png",
+  "author": "Cyprus Water Filters",
+  "content": {
+    "en": {
+      "title": "Your article title",
+      "description": "A concise summary used on the listing, in search results and when shared.",
+      "imageAlt": "Describe what is actually shown in your chosen image.",
+      "sections": [
+        {
+          "heading": "Your first section heading",
+          "paragraphs": ["Write a paragraph here.", "Add more paragraphs as needed."],
+          "items": ["An optional list item", "Another optional list item"]
+        }
+      ]
+    }
+  }
+}
