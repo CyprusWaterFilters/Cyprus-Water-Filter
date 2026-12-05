@@ -10,7 +10,7 @@ function load(file) {
   if (cache.has(absolute)) return cache.get(absolute);
   const moduleObject = { exports: {} };
   const compiled = ts.transpileModule(fs.readFileSync(absolute, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
-  const localRequire = name => name.startsWith('./') ? load(path.join(path.dirname(absolute), `${name}.ts`)) : name.startsWith('@/') ? load(`${name.slice(2)}.ts`) : require(name);
+  const localRequire = name => name.endsWith('.json') ? require(path.resolve(path.dirname(absolute), name)) : name.startsWith('./') ? load(path.join(path.dirname(absolute), `${name}.ts`)) : name.startsWith('@/') ? load(`${name.slice(2)}.ts`) : require(name);
   new Function('require', 'module', 'exports', compiled)(localRequire, moduleObject, moduleObject.exports);
   cache.set(absolute, moduleObject.exports);
   return moduleObject.exports;
@@ -56,5 +56,31 @@ assert.ok(!sitemap.some(entry => entry.url.endsWith(`/${template.slug}`)));
 for (const post of posts) {
   validatePost(post, `${post.slug}.json`);
   assert.ok(cards.find(card => card.slug === post.slug));
+}
+const { articleMetadata, articleStructuredData, localizedBlogUrl, requestedBlogLanguage } = load('lib/blog-seo.ts');
+const { productRoutes } = load('lib/product-routes.ts');
+assert.equal(requestedBlogLanguage(['el', 'en']), 'en');
+assert.equal(requestedBlogLanguage('invalid'), 'en');
+for (const post of posts) {
+  for (const [language, copy] of Object.entries(post.content)) {
+    const url = localizedBlogUrl(post.slug, language);
+    const metadata = articleMetadata(post, language);
+    assert.equal(metadata.description, copy.description);
+    assert.equal(metadata.alternates.canonical, url);
+    assert.equal(metadata.alternates.languages[language], url);
+    assert.equal(metadata.openGraph.title, copy.title);
+    assert.equal(metadata.openGraph.images[0].alt, copy.imageAlt);
+    const schema = articleStructuredData(post, language);
+    assert.equal(schema.inLanguage, language);
+    assert.equal(schema.headline, copy.title);
+    assert.equal(schema.mainEntityOfPage['@id'], url);
+    assert.ok(sitemap.some(entry => entry.url === url && entry.alternates.languages[language] === url));
+    for (const section of copy.sections) {
+      for (const link of section.links ?? []) {
+        if (link.href.startsWith('/products/')) assert.ok(productRoutes[link.href.slice('/products/'.length)], `Missing product: ${link.href}`);
+      }
+    }
+  }
+  assert.equal(articleMetadata(post, 'ar').alternates.canonical, localizedBlogUrl(post.slug, post.content.ar ? 'ar' : 'en'));
 }
 console.log(`Verified ${posts.length} published articles, draft exclusion, ordering, invalid content, translations, card summaries and sitemap integration.`);

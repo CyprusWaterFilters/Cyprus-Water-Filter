@@ -2,107 +2,256 @@
   "slug": "choosing-a-water-filter",
   "status": "published",
   "publishedAt": "2026-12-05",
+  "updatedAt": "2026-12-05",
   "category": "Water Filters in Cyprus",
-  "image": "/images/water-hero.png",
+  "image": "/images/fx-10-installation.webp",
   "author": "Cyprus Water Filters",
   "content": {
     "en": {
-      "title": "Choosing a water filter: start with your home",
-      "description": "A few useful questions to help you discuss the right filtration setup for your home in Cyprus.",
-      "imageAlt": "Water being poured into a clear glass on a sunlit counter",
+      "title": "Water Filters in Cyprus: How to Choose the Right Water Filter for Your Home",
+      "description": "Compare Microfilter, three-stage, UF and reverse osmosis filters for your home in Cyprus, with practical questions on installation and maintenance.",
+      "imageAlt": "Microfilter FLUUX FX-10 cartridge and a slim prefilter connected inside a wooden cabinet",
       "sections": [
         {
-          "heading": "Start with what you want to change",
-          "paragraphs": ["Before comparing systems, write down what you would like to improve about water at home. Bring those priorities to your conversation with a filter supplier. Different concerns call for different questions."],
-          "items": ["Is your main concern the taste of your drinking water?", "Are you looking for a kitchen drinking-water system or a solution for a wider part of the home?", "Do you have a recent water report or test result you can share?"]
+          "heading": "Start with your water and your home",
+          "paragraphs": [
+            "Choosing a water filter in Cyprus starts with a clear brief: what would you like to change, where will the filter fit, and how much drinking water does your household use? A kitchen system for drinking and cooking serves a different purpose from equipment treating water for the whole home.",
+            "Describe your water supply and any storage tank, share a recent water report or test result if available, and explain whether your priority is taste, visible sediment, dissolved salts or scale. Do not assume that every home in Cyprus needs the same treatment. Taste alone cannot establish water safety."
+          ],
+          "items": [
+            "Photograph the cupboard, pipe connections and available space under your sink.",
+            "Note how many people will use the filter and whether you need a separate drinking-water tap.",
+            "Ask for the model specification, installation requirements and a written maintenance estimate."
+          ]
         },
         {
-          "heading": "Think about everyday use",
-          "paragraphs": ["Tell your supplier how many people use the water, where the system could fit and whether you rent or own the property. Photos of the proposed installation area can help start the discussion.", "Ask which specific models suit your priorities and what evidence supports the performance claims for each model."]
+          "heading": "Microfilter: compare the specific range",
+          "paragraphs": [
+            "Microfilter is a manufacturer, not a single filtration technology. Our catalogue includes the FX, HF2 and HF2-S ranges. FX combines carbon filtration with a fine membrane; HF2 is a carbon filtration range focused on chlorine taste and odour reduction. HF2-S includes scale-inhibition media and is presented for coffee and ice equipment.",
+            "Choose by the exact model and its documented application, flow and cartridge capacity. A certification or performance claim for one cartridge should not be applied to every product from the same brand. Ask us to identify the relevant document for your proposed system."
+          ],
+          "links": [
+            {
+              "href": "/products/fx-10",
+              "label": "Explore the Microfilter FX-10"
+            },
+            {
+              "href": "/products/hf2-10",
+              "label": "Compare the Microfilter HF2-10"
+            },
+            {
+              "href": "/certificates",
+              "label": "View product certification context"
+            }
+          ]
         },
         {
-          "heading": "Plan for care as well as installation",
-          "paragraphs": ["Ask about replacement cartridges, the recommended service schedule, installation requirements and ongoing costs. Keep the model name and maintenance instructions somewhere easy to find.", "Browse our filters to start your comparison, or contact Cyprus Water Filters with your questions and details about your home."]
+          "heading": "Three-stage systems: look inside each stage",
+          "paragraphs": [
+            "Three-stage describes the number of treatment stages, not a guaranteed level of performance. Check the actual cartridges supplied. A sediment cartridge targets suspended particles, while suitable carbon media can address chlorine taste and odour. A system may also include a membrane, depending on its configuration.",
+            "Our Three Stage Plus options use different cartridge combinations. Compare the listed specification rather than choosing by stage count alone. Before installation, confirm the space needed to open the housings, the tap arrangement and the replacement cartridges."
+          ],
+          "image": {
+            "src": "/images/three-stage-filter.webp",
+            "alt": "Three-stage water filter assembly with three cartridge housings"
+          },
+          "links": [
+            {
+              "href": "/products/three-stage-plus-1",
+              "label": "See Three Stage Plus 1"
+            },
+            {
+              "href": "/products/three-stage-plus-2",
+              "label": "See Three Stage Plus 2"
+            }
+          ]
+        },
+        {
+          "heading": "Ultrafiltration (UF): understand the membrane's role",
+          "paragraphs": [
+            "UF uses a fine membrane to separate particles from water. It is often combined with carbon media. UF should not be selected as a way to remove dissolved salts or soften hard water; those needs require a different assessment.",
+            "The catalogue describes FX as nominal UF. Treat that as a model specification, not proof that every membrane has the same pore rating or contaminant-reduction performance. If a particular contaminant matters to you, request evidence for that exact system and operating conditions."
+          ],
+          "image": {
+            "src": "/images/fx-10-with-head.webp",
+            "alt": "Microfilter FX-10 cartridge beside its separate connection head"
+          },
+          "links": [
+            {
+              "href": "/products/fx-10",
+              "label": "Check the FX-10 specification"
+            }
+          ]
+        },
+        {
+          "heading": "Reverse osmosis (RO): when dissolved substances matter",
+          "paragraphs": [
+            "Reverse osmosis pushes water through a membrane and can reduce dissolved salts and certain other dissolved substances. The substances reduced and the extent of reduction depend on the complete system and its verified performance. RO is an option to discuss when your water analysis and goals call for it.",
+            "Check the inlet pressure, drain connection, tank or direct-flow arrangement and any electricity requirement. RO produces a reject-water stream; ask about its water use under your installation conditions. A rated daily capacity is not a promise of the same output in every home."
+          ],
+          "image": {
+            "src": "/images/reverse-osmosis-system.webp",
+            "alt": "Under-sink reverse osmosis system and storage tank, with Greek installation and service pricing"
+          },
+          "links": [
+            {
+              "href": "/products/reverse-osmosis-system",
+              "label": "Explore the reverse osmosis system"
+            },
+            {
+              "href": "/products/pure-ux6-600g",
+              "label": "Compare a tankless RO option"
+            }
+          ]
+        },
+        {
+          "heading": "Maintenance belongs in the buying decision",
+          "paragraphs": [
+            "Ask for a service plan before choosing your filter. Follow the manufacturer's time and capacity limits and its instructions for flushing, cleaning and restarting after a long absence. Replacement timing depends on the system, incoming water and use; one universal interval would be misleading.",
+            "Keep the installation date, cartridge codes and service history. Ask who supplies replacements and what the ongoing cost includes. A change in taste, flow or appearance is a reason to check the system, not a reliable test of whether the water is safe. Follow any instructions from your water supplier during a water-quality incident."
+          ],
+          "items": [
+            "Confirm cartridge availability and the cost of each scheduled service.",
+            "Leave access for cartridge changes and leak checks.",
+            "For RO, include membrane, tank and any pump in the maintenance discussion."
+          ]
+        },
+        {
+          "heading": "Build a shortlist with us",
+          "paragraphs": [
+            "Start with two or three systems that fit your needs and installation space. Compare their documented treatment, everyday flow, replacement parts and total ongoing cost. More stages or a finer advertised rating do not automatically make a system the best fit for your home.",
+            "Browse our filters, then use the WhatsApp contact below to tell Cyprus Water Filters about your water supply, household and priorities. We can discuss the available options and confirm the details for the specific model before you choose."
+          ],
+          "links": [
+            {
+              "href": "/products",
+              "label": "Browse all water filters"
+            }
+          ]
         }
       ]
     },
     "el": {
-      "title": "Επιλέγοντας φίλτρο νερού: ξεκινήστε από το σπίτι σας",
-      "description": "Μερικές χρήσιμες ερωτήσεις για να συζητήσετε την κατάλληλη λύση φιλτραρίσματος για το σπίτι σας στην Κύπρο.",
-      "imageAlt": "Νερό που γεμίζει ένα διαφανές ποτήρι σε φωτεινό πάγκο",
+      "title": "Φίλτρα νερού στην Κύπρο: Πώς να επιλέξετε το κατάλληλο φίλτρο για το σπίτι σας",
+      "description": "Συγκρίνετε φίλτρα Microfilter, τριών σταδίων, UF και αντίστροφης όσμωσης για το σπίτι σας στην Κύπρο, με συμβουλές εγκατάστασης και συντήρησης.",
+      "imageAlt": "Φίλτρο Microfilter FLUUX FX-10 και λεπτό προφίλτρο συνδεδεμένα μέσα σε ξύλινο ντουλάπι",
       "sections": [
         {
-          "heading": "Ξεκινήστε από όσα θέλετε να αλλάξετε",
-          "paragraphs": ["Πριν συγκρίνετε συστήματα, σημειώστε τι θα θέλατε να βελτιώσετε στο νερό του σπιτιού σας. Μοιραστείτε αυτές τις προτεραιότητες με τον προμηθευτή σας. Κάθε ανάγκη απαιτεί διαφορετικές ερωτήσεις."],
-          "items": ["Σας απασχολεί κυρίως η γεύση του πόσιμου νερού;", "Ψάχνετε σύστημα πόσιμου νερού για την κουζίνα ή λύση για μεγαλύτερο μέρος του σπιτιού;", "Έχετε πρόσφατη έκθεση ή ανάλυση νερού που μπορείτε να μοιραστείτε;"]
+          "heading": "Ξεκινήστε από το νερό και το σπίτι σας",
+          "paragraphs": [
+            "Η επιλογή φίλτρου νερού στην Κύπρο ξεκινά με τρεις ερωτήσεις: τι θέλετε να βελτιώσετε, πού θα τοποθετηθεί το φίλτρο και πόσο πόσιμο νερό χρησιμοποιεί το νοικοκυριό σας; Ένα σύστημα κουζίνας για πόση και μαγείρεμα εξυπηρετεί διαφορετική ανάγκη από τον εξοπλισμό που επεξεργάζεται το νερό ολόκληρου του σπιτιού.",
+            "Περιγράψτε την παροχή νερού και τυχόν δεξαμενή αποθήκευσης. Μοιραστείτε πρόσφατη έκθεση ή ανάλυση νερού, εφόσον υπάρχει, και εξηγήστε αν σας απασχολούν η γεύση, τα ορατά ιζήματα, τα διαλυμένα άλατα ή οι επικαθίσεις. Δεν χρειάζονται όλα τα σπίτια στην Κύπρο την ίδια επεξεργασία. Η γεύση από μόνη της δεν αποδεικνύει την ασφάλεια του νερού."
+          ],
+          "items": [
+            "Φωτογραφίστε το ντουλάπι, τις συνδέσεις και τον διαθέσιμο χώρο κάτω από τον νεροχύτη.",
+            "Σημειώστε πόσα άτομα θα χρησιμοποιούν το φίλτρο και αν χρειάζεστε ξεχωριστή βρύση πόσιμου νερού.",
+            "Ζητήστε τις προδιαγραφές του μοντέλου, τις απαιτήσεις εγκατάστασης και γραπτή εκτίμηση κόστους συντήρησης."
+          ]
         },
         {
-          "heading": "Σκεφτείτε την καθημερινή χρήση",
-          "paragraphs": ["Ενημερώστε τον προμηθευτή πόσα άτομα χρησιμοποιούν το νερό, πού θα μπορούσε να τοποθετηθεί το σύστημα και αν το ακίνητο είναι ιδιόκτητο ή ενοικιαζόμενο. Φωτογραφίες του χώρου εγκατάστασης βοηθούν στην αρχική συζήτηση.", "Ρωτήστε ποια συγκεκριμένα μοντέλα καλύπτουν τις προτεραιότητές σας και ποια στοιχεία τεκμηριώνουν τους ισχυρισμούς απόδοσης κάθε μοντέλου."]
+          "heading": "Microfilter: συγκρίνετε τη συγκεκριμένη σειρά",
+          "paragraphs": [
+            "Η Microfilter είναι κατασκευαστής και όχι μία συγκεκριμένη τεχνολογία φιλτραρίσματος. Στον κατάλογό μας θα βρείτε τις σειρές FX, HF2 και HF2-S. Η FX συνδυάζει άνθρακα με λεπτή μεμβράνη, ενώ η HF2 χρησιμοποιεί άνθρακα με έμφαση στη μείωση της γεύσης και της οσμής χλωρίου. Η HF2-S περιλαμβάνει υλικό αναστολής επικαθίσεων και παρουσιάζεται για εξοπλισμό καφέ και πάγου.",
+            "Επιλέξτε με βάση το ακριβές μοντέλο, την τεκμηριωμένη εφαρμογή, την παροχή και τη χωρητικότητα του ανταλλακτικού. Μια πιστοποίηση ή δήλωση απόδοσης για ένα φυσίγγιο δεν ισχύει αυτόματα για όλα τα προϊόντα της ίδιας μάρκας. Ζητήστε μας το σχετικό έγγραφο για το σύστημα που εξετάζετε."
+          ],
+          "links": [
+            {
+              "href": "/products/fx-10",
+              "label": "Δείτε το Microfilter FX-10"
+            },
+            {
+              "href": "/products/hf2-10",
+              "label": "Συγκρίνετε το Microfilter HF2-10"
+            },
+            {
+              "href": "/certificates",
+              "label": "Ενημερωθείτε για το πεδίο των πιστοποιήσεων"
+            }
+          ]
         },
         {
-          "heading": "Προγραμματίστε και τη συντήρηση",
-          "paragraphs": ["Ρωτήστε για τα ανταλλακτικά φίλτρα, το προτεινόμενο πρόγραμμα συντήρησης, τις απαιτήσεις εγκατάστασης και το κόστος λειτουργίας. Φυλάξτε το όνομα του μοντέλου και τις οδηγίες συντήρησης σε εύκολα προσβάσιμο σημείο.", "Δείτε τα φίλτρα μας για να ξεκινήσετε τη σύγκριση ή επικοινωνήστε με την Cyprus Water Filters με τις ερωτήσεις σας και πληροφορίες για το σπίτι σας."]
-        }
-      ]
-    },
-    "ru": {
-      "title": "Выбор фильтра для воды: начните со своего дома",
-      "description": "Несколько полезных вопросов для обсуждения подходящей системы фильтрации для вашего дома на Кипре.",
-      "imageAlt": "Вода наполняет прозрачный стакан на освещённой солнцем столешнице",
-      "sections": [
-        {
-          "heading": "Определите, что вы хотите изменить",
-          "paragraphs": ["Перед сравнением систем запишите, что вы хотели бы улучшить в воде дома. Обсудите эти приоритеты с поставщиком фильтров. Разные задачи требуют разных вопросов."],
-          "items": ["Вас прежде всего беспокоит вкус питьевой воды?", "Вам нужна система питьевой воды для кухни или решение для большей части дома?", "Есть ли у вас свежий отчёт или результаты анализа воды, которыми можно поделиться?"]
+          "heading": "Φίλτρα τριών σταδίων: εξετάστε κάθε στάδιο",
+          "paragraphs": [
+            "Ο όρος τριών σταδίων περιγράφει τον αριθμό των σταδίων επεξεργασίας και δεν εγγυάται συγκεκριμένη απόδοση. Ελέγξτε ποια ανταλλακτικά περιλαμβάνονται. Ένα φίλτρο ιζημάτων στοχεύει στα αιωρούμενα σωματίδια, ενώ ο κατάλληλος άνθρακας μπορεί να μειώσει τη γεύση και την οσμή χλωρίου. Ανάλογα με τη διαμόρφωση, μπορεί να υπάρχει και μεμβράνη.",
+            "Οι επιλογές Three Stage Plus του καταλόγου μας έχουν διαφορετικούς συνδυασμούς ανταλλακτικών. Συγκρίνετε τις αναγραφόμενες προδιαγραφές και όχι μόνο τον αριθμό σταδίων. Πριν από την εγκατάσταση, επιβεβαιώστε τον χώρο για το άνοιγμα των θηκών, τη σύνδεση της βρύσης και τα κατάλληλα ανταλλακτικά."
+          ],
+          "image": {
+            "src": "/images/three-stage-filter.webp",
+            "alt": "Σύστημα φίλτρου νερού τριών σταδίων με τρεις θήκες ανταλλακτικών"
+          },
+          "links": [
+            {
+              "href": "/products/three-stage-plus-1",
+              "label": "Δείτε το Three Stage Plus 1"
+            },
+            {
+              "href": "/products/three-stage-plus-2",
+              "label": "Δείτε το Three Stage Plus 2"
+            }
+          ]
         },
         {
-          "heading": "Учитывайте повседневное использование",
-          "paragraphs": ["Сообщите поставщику, сколько человек пользуются водой, где можно установить систему и арендуете ли вы жильё. Фотографии места установки помогут начать обсуждение.", "Спросите, какие конкретные модели подходят под ваши приоритеты и чем подтверждаются заявления об эффективности каждой модели."]
+          "heading": "Υπερδιήθηση (UF): ο ρόλος της μεμβράνης",
+          "paragraphs": [
+            "Η υπερδιήθηση χρησιμοποιεί λεπτή μεμβράνη για τον διαχωρισμό σωματιδίων από το νερό και συχνά συνδυάζεται με άνθρακα. Η UF δεν πρέπει να επιλέγεται ως λύση για την αφαίρεση διαλυμένων αλάτων ή την αποσκλήρυνση σκληρού νερού. Αυτές οι ανάγκες απαιτούν διαφορετική αξιολόγηση.",
+            "Ο κατάλογος περιγράφει την FX ως ονομαστική UF. Πρόκειται για προδιαγραφή του μοντέλου και όχι για απόδειξη ότι όλες οι μεμβράνες έχουν ίδιο μέγεθος πόρων ή ίδια απόδοση μείωσης ουσιών. Αν σας απασχολεί συγκεκριμένη ουσία, ζητήστε τεκμηρίωση για το ακριβές σύστημα και τις συνθήκες λειτουργίας του."
+          ],
+          "image": {
+            "src": "/images/fx-10-with-head.webp",
+            "alt": "Φυσίγγιο Microfilter FX-10 δίπλα στη χωριστή κεφαλή σύνδεσης"
+          },
+          "links": [
+            {
+              "href": "/products/fx-10",
+              "label": "Ελέγξτε τις προδιαγραφές του FX-10"
+            }
+          ]
         },
         {
-          "heading": "Планируйте обслуживание вместе с установкой",
-          "paragraphs": ["Уточните информацию о сменных картриджах, рекомендуемом графике обслуживания, требованиях к установке и текущих расходах. Храните название модели и инструкции по обслуживанию в доступном месте.", "Начните сравнение с нашего каталога или свяжитесь с Cyprus Water Filters, рассказав о своём доме и задав вопросы."]
-        }
-      ]
-    },
-    "he": {
-      "title": "בחירת מסנן מים: מתחילים מהבית שלכם",
-      "description": "כמה שאלות שימושיות שיעזרו לכם לדון בפתרון הסינון המתאים לבית שלכם בקפריסין.",
-      "imageAlt": "מים נמזגים לכוס שקופה על משטח מואר בשמש",
-      "sections": [
-        {
-          "heading": "התחילו במה שתרצו לשנות",
-          "paragraphs": ["לפני שמשווים מערכות, כתבו מה תרצו לשפר במים בבית. הביאו את סדרי העדיפויות האלה לשיחה עם ספק המסננים. צרכים שונים דורשים שאלות שונות."],
-          "items": ["האם הדאגה העיקרית שלכם היא טעם מי השתייה?", "האם אתם מחפשים מערכת מי שתייה למטבח או פתרון לחלק גדול יותר של הבית?", "האם יש לכם דוח מים או תוצאות בדיקה עדכניות שתוכלו לשתף?"]
+          "heading": "Αντίστροφη όσμωση (RO): όταν σας απασχολούν οι διαλυμένες ουσίες",
+          "paragraphs": [
+            "Η αντίστροφη όσμωση ωθεί το νερό μέσα από μεμβράνη και μπορεί να μειώσει διαλυμένα άλατα και ορισμένες άλλες διαλυμένες ουσίες. Το ποιες ουσίες μειώνονται και σε ποιον βαθμό εξαρτάται από το πλήρες σύστημα και την τεκμηριωμένη απόδοσή του. Συζητήστε την RO όταν η ανάλυση του νερού και οι στόχοι σας την καθιστούν κατάλληλη επιλογή.",
+            "Ελέγξτε την πίεση εισόδου, τη σύνδεση αποχέτευσης, την ύπαρξη δεξαμενής ή άμεσης ροής και τυχόν ανάγκη ηλεκτρικού ρεύματος. Η RO παράγει ροή νερού απόρριψης. Ρωτήστε για την κατανάλωση νερού στις δικές σας συνθήκες εγκατάστασης. Η ονομαστική ημερήσια παραγωγή δεν αποτελεί υπόσχεση ίδιας απόδοσης σε κάθε σπίτι."
+          ],
+          "image": {
+            "src": "/images/reverse-osmosis-system.webp",
+            "alt": "Σύστημα αντίστροφης όσμωσης και δεξαμενή κάτω από νεροχύτη, με τιμές εγκατάστασης και συντήρησης στα ελληνικά"
+          },
+          "links": [
+            {
+              "href": "/products/reverse-osmosis-system",
+              "label": "Δείτε το σύστημα αντίστροφης όσμωσης"
+            },
+            {
+              "href": "/products/pure-ux6-600g",
+              "label": "Συγκρίνετε μια επιλογή RO χωρίς δεξαμενή"
+            }
+          ]
         },
         {
-          "heading": "חשבו על השימוש היומיומי",
-          "paragraphs": ["ספרו לספק כמה אנשים משתמשים במים, היכן אפשר להתקין את המערכת והאם אתם שוכרים את הנכס או בעלי הנכס. תמונות של אזור ההתקנה יכולות לעזור להתחיל את השיחה.", "שאלו אילו דגמים מסוימים מתאימים לסדרי העדיפויות שלכם ואילו ראיות תומכות בטענות הביצועים של כל דגם."]
+          "heading": "Υπολογίστε τη συντήρηση πριν από την αγορά",
+          "paragraphs": [
+            "Ζητήστε πρόγραμμα συντήρησης πριν επιλέξετε φίλτρο. Ακολουθήστε τα χρονικά όρια και τα όρια χωρητικότητας του κατασκευαστή, καθώς και τις οδηγίες έκπλυσης, καθαρισμού και επανεκκίνησης μετά από μεγάλη απουσία. Ο χρόνος αλλαγής εξαρτάται από το σύστημα, το εισερχόμενο νερό και τη χρήση. Ένα ενιαίο διάστημα για όλα τα φίλτρα θα ήταν παραπλανητικό.",
+            "Φυλάξτε την ημερομηνία εγκατάστασης, τους κωδικούς ανταλλακτικών και το ιστορικό συντήρησης. Ρωτήστε ποιος προμηθεύει τα ανταλλακτικά και τι περιλαμβάνει το κόστος. Αλλαγή στη γεύση, στη ροή ή στην εμφάνιση αποτελεί λόγο ελέγχου του συστήματος, όχι αξιόπιστη δοκιμή ασφάλειας του νερού. Σε περιστατικό ποιότητας νερού, ακολουθήστε τις οδηγίες του φορέα υδροδότησης."
+          ],
+          "items": [
+            "Επιβεβαιώστε τη διαθεσιμότητα ανταλλακτικών και το κόστος κάθε προγραμματισμένης συντήρησης.",
+            "Προβλέψτε πρόσβαση για αλλαγές ανταλλακτικών και έλεγχο διαρροών.",
+            "Στα συστήματα RO, συζητήστε επίσης τη συντήρηση της μεμβράνης, της δεξαμενής και τυχόν αντλίας."
+          ]
         },
         {
-          "heading": "תכננו גם את התחזוקה",
-          "paragraphs": ["שאלו על מחסניות חלופיות, לוח התחזוקה המומלץ, דרישות ההתקנה והעלויות השוטפות. שמרו את שם הדגם והוראות התחזוקה במקום נגיש.", "עיינו במסננים שלנו כדי להתחיל להשוות, או פנו אל Cyprus Water Filters עם השאלות שלכם ופרטים על הבית."]
-        }
-      ]
-    },
-    "ar": {
-      "title": "اختيار فلتر المياه: ابدأ بمنزلك",
-      "description": "بعض الأسئلة المفيدة لمناقشة نظام الترشيح المناسب لمنزلك في قبرص.",
-      "imageAlt": "ماء يُسكب في كوب شفاف على سطح مضاء بالشمس",
-      "sections": [
-        {
-          "heading": "ابدأ بما ترغب في تغييره",
-          "paragraphs": ["قبل مقارنة الأنظمة، دوّن ما ترغب في تحسينه في مياه منزلك. ناقش هذه الأولويات مع مورّد الفلاتر. فلكل حاجة أسئلة مختلفة."],
-          "items": ["هل اهتمامك الأساسي هو مذاق مياه الشرب؟", "هل تبحث عن نظام مياه شرب للمطبخ أم حل لجزء أكبر من المنزل؟", "هل لديك تقرير حديث عن المياه أو نتائج فحص يمكنك مشاركتها؟"]
-        },
-        {
-          "heading": "فكّر في الاستخدام اليومي",
-          "paragraphs": ["أخبر المورّد بعدد الأشخاص الذين يستخدمون المياه، والمكان المتاح لتركيب النظام، وما إذا كنت تستأجر العقار أو تملكه. يمكن لصور موقع التركيب أن تساعد في بدء النقاش.", "اسأل عن الطرازات المحددة التي تناسب أولوياتك والأدلة التي تدعم ادعاءات الأداء لكل طراز."]
-        },
-        {
-          "heading": "خطّط للصيانة إلى جانب التركيب",
-          "paragraphs": ["اسأل عن خراطيش الاستبدال وجدول الصيانة الموصى به ومتطلبات التركيب والتكاليف المستمرة. احتفظ باسم الطراز وتعليمات الصيانة في مكان يسهل الوصول إليه.", "تصفّح فلاترنا لبدء المقارنة، أو تواصل مع Cyprus Water Filters وأرسل أسئلتك وتفاصيل عن منزلك."]
+          "heading": "Βρείτε μαζί μας τις κατάλληλες επιλογές",
+          "paragraphs": [
+            "Ξεκινήστε με δύο ή τρία συστήματα που ταιριάζουν στις ανάγκες και στον χώρο εγκατάστασής σας. Συγκρίνετε την τεκμηριωμένη επεξεργασία, την καθημερινή παροχή, τα ανταλλακτικά και το συνολικό κόστος λειτουργίας. Τα περισσότερα στάδια ή μια μικρότερη διαφημιζόμενη διαβάθμιση δεν κάνουν αυτόματα ένα σύστημα καταλληλότερο για το σπίτι σας.",
+            "Δείτε τα φίλτρα μας και χρησιμοποιήστε την επικοινωνία WhatsApp πιο κάτω για να ενημερώσετε την Cyprus Water Filters για την παροχή, το νοικοκυριό και τις προτεραιότητές σας. Θα συζητήσουμε τις διαθέσιμες επιλογές και θα επιβεβαιώσουμε τα στοιχεία του συγκεκριμένου μοντέλου πριν αποφασίσετε."
+          ],
+          "links": [
+            {
+              "href": "/products",
+              "label": "Δείτε όλα τα φίλτρα νερού"
+            }
+          ]
         }
       ]
     }
