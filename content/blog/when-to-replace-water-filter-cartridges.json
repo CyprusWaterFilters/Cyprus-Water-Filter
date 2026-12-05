@@ -1,0 +1,106 @@
+{
+  "slug": "when-to-replace-water-filter-cartridges",
+  "status": "published",
+  "publishedAt": "2026-12-05",
+  "category": "Filter Maintenance",
+  "image": "/images/hf2-10-installation.webp",
+  "author": "Cyprus Water Filters",
+  "content": {
+    "en": {
+      "title": "When Should You Replace Your Water Filter Cartridges? A Guide for Homes in Cyprus",
+      "description": "Know when to replace your water filter cartridges, what to check on Microfilter, three-stage and RO systems, and how to plan your next service.",
+      "imageAlt": "Microfilter HF2-10 cartridge beside a larger inline filter, connected beneath a kitchen sink",
+      "sections": [
+        {
+          "heading": "Start with the model, not a universal deadline",
+          "paragraphs": ["When did you last change your water filter? If the answer is a guess, the most useful first step is to find the model name and your last service record. There is no single replacement interval that applies to every cartridge or every household in Cyprus.", "Follow the replacement schedule for your exact system. Where the manufacturer specifies both a time limit and a treated-water capacity, follow its instructions on those limits. A capacity figure in litres should not be read as permission to ignore a stated time limit."]
+        },
+        {
+          "heading": "Find these details before ordering a replacement",
+          "paragraphs": ["A clear photograph can save a second trip or an incorrect order. Photograph the label on each cartridge and the complete installation, including the filter head or housing. The name of the system and the code of its replacement cartridge may be different.", "Keep these details in one note on your phone so they are easy to share when you arrange maintenance."],
+          "items": ["System model and the replacement code for each cartridge.", "Installation date and the date of the last cartridge change.", "The manufacturer's time and capacity limits, plus any service instructions supplied at installation.", "Any changes you have noticed, and whether they affect only the filtered tap or other taps too."]
+        },
+        {
+          "heading": "Microfilter systems: identify the range and cartridge",
+          "paragraphs": ["If you use a Microfilter FX, HF2 or HF2-S system, send the full model name and a readable label photo when asking about a replacement. Similar-looking cartridges should not be assumed to have the same application or service requirements.", "For example, our FX-10 and HF2-10 product pages describe different filtration ranges. Use those pages to identify your equipment, then confirm the compatible replacement and service schedule for the installation you actually have."],
+          "image": { "src": "/images/fx-10-with-head.webp", "alt": "Microfilter FX-10 cartridge beside its separate connection head" },
+          "links": [
+            { "href": "/products/fx-10", "label": "Identify the Microfilter FX-10" },
+            { "href": "/products/hf2-10", "label": "Identify the Microfilter HF2-10" }
+          ]
+        },
+        {
+          "heading": "Three-stage and RO systems need a parts list",
+          "paragraphs": ["On a three-stage system, write down the cartridges fitted in each position. The number of housings alone does not tell you which replacements to order. Confirm the type, size and sequence specified for your system, rather than buying three cartridges that happen to fit.", "For reverse osmosis, ask for a service plan that names the prefilters, membrane and any postfilters separately. Do not assume that changing the prefilters also renews the membrane. Ask what checks are included for the tank, connections and any pump, and which work is due at the next visit."],
+          "links": [
+            { "href": "/products/three-stage-plus-1", "label": "View Three Stage Plus 1" },
+            { "href": "/products/three-stage-plus-2", "label": "View Three Stage Plus 2" },
+            { "href": "/products/reverse-osmosis-system", "label": "View the reverse osmosis system" }
+          ]
+        },
+        {
+          "heading": "Changes worth checking before the next service",
+          "paragraphs": ["Contact your installer if the filtered tap becomes noticeably slower, a familiar taste returns, or you notice moisture around the installation. Describe what changed and when it started. These observations help frame the service enquiry; they do not establish which part needs replacing.", "Good taste and clear water are not reliable proof of water safety. Keep to the documented maintenance schedule even when the water seems unchanged. For a water-quality concern, seek suitable testing and follow any advice from your water supplier rather than relying on a cartridge change alone."]
+        },
+        {
+          "heading": "Make the next service easier",
+          "paragraphs": ["Before the visit, clear access to the filter and have the model details ready. Ask for the price of the intended work, the parts included and any additional checks before the service starts. Follow the manufacturer's instructions for cartridge changes, cleaning and flushing; use a qualified installer if you are unsure how to carry out the work.", "Afterwards, keep the service date and replacement codes together. Ask for the next due date or usage limit and instructions for restarting the system after an extended absence. Set a reminder while those details are still to hand."],
+          "items": ["Confirm what was changed and keep the service receipt.", "Ask which components remain in place and when they next need attention.", "Check that you have the correct contact details for future service questions."]
+        },
+        {
+          "heading": "Not sure which filter you have? Send us a photo",
+          "paragraphs": ["Use the WhatsApp contact below to send Cyprus Water Filters a photo of your system and cartridge labels, together with the last service date if you know it. Tell us whether you need help identifying a replacement, discussing a maintenance plan or comparing a new system.", "We will confirm the relevant model details and available options before you choose. If you are still exploring systems, our catalogue is a useful starting point for the comparison."],
+          "links": [{ "href": "/products", "label": "Explore our water filter range" }]
+        }
+      ]
+    },
+    "el": {
+      "title": "Πότε αλλάζουμε τα ανταλλακτικά φίλτρα νερού; Οδηγός για σπίτια στην Κύπρο",
+      "description": "Μάθετε πότε αλλάζουν τα ανταλλακτικά φίλτρα νερού, τι να ελέγξετε σε Microfilter, τριών σταδίων και RO και πώς να οργανώσετε τη συντήρηση.",
+      "imageAlt": "Φυσίγγιο Microfilter HF2-10 δίπλα σε μεγαλύτερο φίλτρο γραμμής, συνδεδεμένα κάτω από νεροχύτη κουζίνας",
+      "sections": [
+        {
+          "heading": "Ξεκινήστε από το μοντέλο, όχι από ένα γενικό διάστημα",
+          "paragraphs": ["Πότε αλλάξατε τελευταία φορά το φίλτρο νερού σας; Αν δεν είστε σίγουροι, το πιο χρήσιμο πρώτο βήμα είναι να βρείτε το μοντέλο και το ιστορικό συντήρησης. Δεν υπάρχει ένα διάστημα αλλαγής που να ισχύει για κάθε ανταλλακτικό και κάθε νοικοκυριό στην Κύπρο.", "Ακολουθήστε το πρόγραμμα αντικατάστασης του συγκεκριμένου συστήματος. Όταν ο κατασκευαστής ορίζει τόσο χρονικό όριο όσο και χωρητικότητα επεξεργασίας νερού, ακολουθήστε τις οδηγίες του για αυτά τα όρια. Μια τιμή χωρητικότητας σε λίτρα δεν σημαίνει ότι μπορείτε να αγνοήσετε ένα αναγραφόμενο χρονικό όριο."]
+        },
+        {
+          "heading": "Βρείτε αυτά τα στοιχεία πριν παραγγείλετε ανταλλακτικό",
+          "paragraphs": ["Μια καθαρή φωτογραφία μπορεί να αποτρέψει μια δεύτερη επίσκεψη ή μια λανθασμένη παραγγελία. Φωτογραφίστε την ετικέτα κάθε ανταλλακτικού και ολόκληρη την εγκατάσταση, μαζί με την κεφαλή ή τη θήκη του φίλτρου. Το όνομα του συστήματος και ο κωδικός του ανταλλακτικού μπορεί να διαφέρουν.", "Κρατήστε τα στοιχεία σε μία σημείωση στο κινητό σας, ώστε να μπορείτε να τα μοιραστείτε εύκολα όταν προγραμματίζετε συντήρηση."],
+          "items": ["Το μοντέλο του συστήματος και τον κωδικό κάθε ανταλλακτικού.", "Την ημερομηνία εγκατάστασης και την ημερομηνία της τελευταίας αλλαγής.", "Τα χρονικά όρια και τα όρια χωρητικότητας του κατασκευαστή, μαζί με τις οδηγίες συντήρησης της εγκατάστασης.", "Τυχόν αλλαγές που παρατηρήσατε και αν αφορούν μόνο τη βρύση φιλτραρισμένου νερού ή και άλλες βρύσες."]
+        },
+        {
+          "heading": "Συστήματα Microfilter: αναγνωρίστε τη σειρά και το ανταλλακτικό",
+          "paragraphs": ["Αν χρησιμοποιείτε σύστημα Microfilter FX, HF2 ή HF2-S, στείλτε το πλήρες μοντέλο και μια ευανάγνωστη φωτογραφία της ετικέτας όταν ρωτάτε για αντικατάσταση. Ανταλλακτικά που μοιάζουν εξωτερικά δεν έχουν απαραίτητα την ίδια εφαρμογή ή τις ίδιες απαιτήσεις συντήρησης.", "Για παράδειγμα, οι σελίδες των FX-10 και HF2-10 στον κατάλογό μας περιγράφουν διαφορετικές σειρές φίλτρανσης. Χρησιμοποιήστε τις για να αναγνωρίσετε τον εξοπλισμό σας και στη συνέχεια επιβεβαιώστε το συμβατό ανταλλακτικό και το πρόγραμμα συντήρησης της δικής σας εγκατάστασης."],
+          "image": { "src": "/images/fx-10-with-head.webp", "alt": "Φυσίγγιο Microfilter FX-10 δίπλα στη χωριστή κεφαλή σύνδεσης" },
+          "links": [
+            { "href": "/products/fx-10", "label": "Αναγνωρίστε το Microfilter FX-10" },
+            { "href": "/products/hf2-10", "label": "Αναγνωρίστε το Microfilter HF2-10" }
+          ]
+        },
+        {
+          "heading": "Στα φίλτρα τριών σταδίων και RO χρειάζεται λίστα εξαρτημάτων",
+          "paragraphs": ["Σε ένα σύστημα τριών σταδίων, σημειώστε ποιο ανταλλακτικό βρίσκεται σε κάθε θέση. Ο αριθμός των θηκών από μόνος του δεν σας λέει τι πρέπει να παραγγείλετε. Επιβεβαιώστε τον τύπο, το μέγεθος και τη σειρά που προβλέπει το σύστημα, αντί να επιλέξετε τρία ανταλλακτικά απλώς επειδή χωρούν.", "Στην αντίστροφη όσμωση, ζητήστε πρόγραμμα συντήρησης που αναφέρει ξεχωριστά τα προφίλτρα, τη μεμβράνη και τυχόν τελικά φίλτρα. Η αλλαγή των προφίλτρων δεν ανανεώνει και τη μεμβράνη. Ρωτήστε ποιοι έλεγχοι περιλαμβάνονται για τη δεξαμενή, τις συνδέσεις και τυχόν αντλία, καθώς και ποιες εργασίες προβλέπονται στην επόμενη επίσκεψη."],
+          "links": [
+            { "href": "/products/three-stage-plus-1", "label": "Δείτε το Three Stage Plus 1" },
+            { "href": "/products/three-stage-plus-2", "label": "Δείτε το Three Stage Plus 2" },
+            { "href": "/products/reverse-osmosis-system", "label": "Δείτε το σύστημα αντίστροφης όσμωσης" }
+          ]
+        },
+        {
+          "heading": "Αλλαγές που αξίζει να ελέγξετε πριν από τη συντήρηση",
+          "paragraphs": ["Επικοινωνήστε με τον εγκαταστάτη αν η ροή στη βρύση φιλτραρισμένου νερού μειωθεί αισθητά, αν επιστρέψει μια γνώριμη γεύση ή αν παρατηρήσετε υγρασία γύρω από την εγκατάσταση. Περιγράψτε τι άλλαξε και πότε ξεκίνησε. Οι παρατηρήσεις βοηθούν στη συζήτηση για τον έλεγχο, αλλά δεν αποδεικνύουν ποιο εξάρτημα χρειάζεται αντικατάσταση.", "Η καλή γεύση και η διαύγεια δεν αποτελούν αξιόπιστη απόδειξη ασφάλειας του νερού. Τηρείτε το τεκμηριωμένο πρόγραμμα συντήρησης ακόμη και όταν το νερό φαίνεται ίδιο. Αν σας απασχολεί η ποιότητά του, ζητήστε κατάλληλη ανάλυση και ακολουθήστε τις οδηγίες του φορέα υδροδότησης, αντί να βασιστείτε μόνο σε αλλαγή ανταλλακτικού."]
+        },
+        {
+          "heading": "Οργανώστε εύκολα την επόμενη συντήρηση",
+          "paragraphs": ["Πριν από την επίσκεψη, ελευθερώστε την πρόσβαση στο φίλτρο και έχετε έτοιμα τα στοιχεία του μοντέλου. Ζητήστε την τιμή των προβλεπόμενων εργασιών, τα ανταλλακτικά που περιλαμβάνονται και τυχόν πρόσθετους ελέγχους πριν ξεκινήσει η συντήρηση. Ακολουθήστε τις οδηγίες του κατασκευαστή για την αλλαγή, τον καθαρισμό και την έκπλυση. Αν δεν είστε σίγουροι για τη διαδικασία, απευθυνθείτε σε κατάλληλο εγκαταστάτη.", "Μετά τη συντήρηση, κρατήστε μαζί την ημερομηνία και τους κωδικούς των νέων ανταλλακτικών. Ζητήστε την επόμενη ημερομηνία ή το όριο χρήσης και οδηγίες επανεκκίνησης μετά από παρατεταμένη απουσία. Βάλτε μια υπενθύμιση όσο έχετε ακόμη τα στοιχεία μπροστά σας."],
+          "items": ["Επιβεβαιώστε τι αλλάχθηκε και φυλάξτε την απόδειξη συντήρησης.", "Ρωτήστε ποια εξαρτήματα παραμένουν και πότε χρειάζονται τον επόμενο έλεγχο.", "Βεβαιωθείτε ότι έχετε τα σωστά στοιχεία επικοινωνίας για μελλοντικές ερωτήσεις."]
+        },
+        {
+          "heading": "Δεν γνωρίζετε ποιο φίλτρο έχετε; Στείλτε μας φωτογραφία",
+          "paragraphs": ["Χρησιμοποιήστε την επικοινωνία WhatsApp πιο κάτω για να στείλετε στην Cyprus Water Filters φωτογραφία του συστήματος και των ετικετών, μαζί με την τελευταία ημερομηνία συντήρησης αν τη γνωρίζετε. Πείτε μας αν χρειάζεστε βοήθεια για την αναγνώριση ανταλλακτικού, για πρόγραμμα συντήρησης ή για σύγκριση νέου συστήματος.", "Θα επιβεβαιώσουμε τα στοιχεία του σχετικού μοντέλου και τις διαθέσιμες επιλογές πριν αποφασίσετε. Αν ακόμη εξετάζετε συστήματα, ο κατάλογός μας είναι ένα χρήσιμο σημείο εκκίνησης."],
+          "links": [{ "href": "/products", "label": "Δείτε τη συλλογή φίλτρων νερού" }]
+        }
+      ]
+    }
+  }
+}
