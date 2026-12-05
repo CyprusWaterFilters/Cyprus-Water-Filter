@@ -8,19 +8,20 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGro
 const LanguageContext = createContext({ language: 'en' as Language, setLanguage: (_language: Language) => {}, t: (text: string, values?: Record<string, string | number>) => translate('en', text, values) });
 export const useLanguage = () => useContext(LanguageContext);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, updateLanguage] = useState<Language>('en');
+export function LanguageProvider({ children, initialLanguage = 'en' }: { children: React.ReactNode; initialLanguage?: Language }) {
+  const [language, updateLanguage] = useState<Language>(initialLanguage);
   useEffect(() => {
     const readLanguage = () => {
       const query = new URL(window.location.href).searchParams.get('lang');
+      const blogPage = /^\/blog(?:\/|$)/.test(window.location.pathname);
       let saved: string | null = null;
       try { saved = localStorage.getItem('homewater-language'); } catch { /* Preferences are optional. */ }
-      updateLanguage(isLanguage(query) ? query : isLanguage(saved) ? saved : 'en');
+      updateLanguage(isLanguage(query) ? query : blogPage ? initialLanguage : isLanguage(saved) ? saved : 'en');
     };
     readLanguage();
     window.addEventListener('popstate', readLanguage);
     return () => window.removeEventListener('popstate', readLanguage);
-  }, []);
+  }, [initialLanguage]);
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'he' || language === 'ar' ? 'rtl' : 'ltr';
@@ -38,6 +39,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     try { localStorage.setItem('homewater-language', next); } catch { /* Navigation works without storage. */ }
     const url = new URL(window.location.href);
     url.searchParams.set('lang', next);
+    // Blog language changes need fresh server-rendered copy and matching SEO metadata.
+    if (url.pathname === '/blog' || url.pathname.startsWith('/blog/')) {
+      window.location.assign(url.href);
+      return;
+    }
     window.history.pushState({}, '', url);
   }
   return <LanguageContext.Provider value={{ language, setLanguage, t: (text, values) => translate(language, text, values) }}>{children}</LanguageContext.Provider>;

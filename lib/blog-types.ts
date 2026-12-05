@@ -9,7 +9,13 @@ export type ArticleCopy = {
   title: string;
   description: string;
   imageAlt: string;
-  sections: { heading: string; paragraphs: string[]; items?: string[] }[];
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    items?: string[];
+    image?: { src: string; alt: string };
+    links?: { href: string; label: string }[];
+  }[];
 };
 
 export type BlogPost = {

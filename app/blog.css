@@ -43,6 +43,8 @@
 .blog-prose p, .blog-prose li { color: #3e596d; }
 .blog-prose ul { list-style: disc; padding-inline-start: 1.4rem; margin-block: 1.25rem; }
 .blog-prose li + li { margin-top: .6rem; }
+.blog-product-photo { display: block; width: 100%; height: auto; max-height: 28rem; object-fit: contain; margin-block: 1.5rem; border-radius: 1rem; background: #fff; }
+.blog-related-links a { color: #1749bd; text-decoration: underline; text-underline-offset: .2rem; }
 .blog-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem,4vw,3rem); background: #dceefa; border-radius: 1.5rem; margin-block: 3rem 2rem; }
 .blog-next h2 { font-size: clamp(2rem,3vw,3rem); }
 .blog-next p { font-size: 1rem; line-height: 1.7; margin-top: 1rem; }

@@ -41,6 +41,17 @@ export function validatePost(value: unknown, filename: string): asserts value is
       requireText(section.heading, `${filename}: section heading`);
       if (!Array.isArray(section.paragraphs) || !section.paragraphs.length) throw new Error(`Blog: paragraphs are required in ${filename}.`);
       section.paragraphs.forEach(text => requireText(text, `${filename}: paragraph`));
+      if (section.image) {
+        requireText(section.image.alt, `${filename}: section image alt`);
+        if (!/^\/images\/[a-zA-Z0-9/_-]+\.(webp|png|jpg|jpeg)$/.test(section.image.src) || !fs.existsSync(path.join(process.cwd(), 'public', section.image.src))) throw new Error(`Blog: invalid section image in ${filename}.`);
+      }
+      if (section.links) {
+        if (!Array.isArray(section.links) || !section.links.length) throw new Error(`Blog: invalid links in ${filename}.`);
+        for (const link of section.links) {
+          requireText(link.label, `${filename}: link label`);
+          if (!/^\/(products(?:\/[a-z0-9-]+)?|certificates)$/.test(link.href)) throw new Error(`Blog: invalid internal link in ${filename}.`);
+        }
+      }
       if (section.items !== undefined) {
         if (!Array.isArray(section.items) || !section.items.length) throw new Error(`Blog: items must be a non-empty list in ${filename}.`);
         section.items.forEach(text => requireText(text, `${filename}: list item`));
