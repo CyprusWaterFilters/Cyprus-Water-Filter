@@ -1,7 +1,8 @@
 'use client';
-import { Droplets, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { Droplets, ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLanguage } from './language-provider';
 import { business } from '@/lib/business';
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from './ui/dialog';
 import { BrandName } from './brand-name';
 export function SiteFooter({ onEnquire }: { onEnquire: (subject: string) => void }) {
  const { t, language } = useLanguage();
@@ -18,6 +19,20 @@ export function SiteFooter({ onEnquire }: { onEnquire: (subject: string) => void
        <div><p>{t('Filter ranges')}</p>{['FX', 'HF2', 'HF2-S'].map(range => <a key={range} href={`/products?lang=${language}&range=${range}#browse`}>{range}<ArrowUpRight size={14}/></a>)}<a href={`/blog?lang=${language}`}>{t('Blog')}</a></div>
      </nav>
    </div>
-   <div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><span>FX · HF2 · HF2-S</span><button onClick={() => onEnquire(t('a water filter for my home'))}>{t('Get in touch')}<ArrowUpRight size={14}/></button></div>
+   <div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><span>FX · HF2 · HF2-S</span><Dialog>
+       <DialogTrigger className="footer-contact-trigger">{t('Get in touch')}<ArrowUpRight size={14} aria-hidden="true"/></DialogTrigger>
+       <DialogContent className="enquiry-dialog">
+         <DialogTitle className="dialog-title pe-8">{t('Get in touch')}</DialogTitle>
+         <a className="button primary" href={`tel:${business.whatsapp}`}>
+           <Phone size={18} aria-hidden="true"/><bdi>{business.whatsapp}</bdi>
+         </a>
+         <a className="button primary" href={`mailto:${business.email}`}>
+           <Mail size={18} aria-hidden="true"/><bdi>{business.email}</bdi>
+         </a>
+         <button type="button" className="button primary" onClick={() => onEnquire(t('a water filter for my home'))}>
+           <MessageCircle size={18} aria-hidden="true"/>{t('Contact us on WhatsApp')}
+         </button>
+       </DialogContent>
+     </Dialog></div>
  </footer>;
 }
