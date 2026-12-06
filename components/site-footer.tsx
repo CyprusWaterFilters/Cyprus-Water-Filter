@@ -1,5 +1,5 @@
 'use client';
-import { Droplets, ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
+import { Droplets, ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLanguage } from './language-provider';
 import { business } from '@/lib/business';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from './ui/dialog';
@@ -20,9 +20,12 @@ export function SiteFooter({ onEnquire }: { onEnquire: (subject: string) => void
      </nav>
    </div>
    <div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><span>FX · HF2 · HF2-S</span><Dialog>
-       <DialogTrigger>{t('Get in touch')}<ArrowUpRight size={14} aria-hidden="true"/></DialogTrigger>
+       <DialogTrigger className="footer-contact-trigger">{t('Get in touch')}<ArrowUpRight size={14} aria-hidden="true"/></DialogTrigger>
        <DialogContent className="enquiry-dialog">
          <DialogTitle className="dialog-title pe-8">{t('Get in touch')}</DialogTitle>
+         <a className="button primary" href={`tel:${business.whatsapp}`}>
+           <Phone size={18} aria-hidden="true"/><bdi>{business.whatsapp}</bdi>
+         </a>
          <a className="button primary" href={`mailto:${business.email}`}>
            <Mail size={18} aria-hidden="true"/><bdi>{business.email}</bdi>
          </a>

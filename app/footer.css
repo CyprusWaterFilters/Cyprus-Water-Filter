@@ -97,3 +97,15 @@
 @media (prefers-reduced-motion: reduce) {
   .site-footer *, .site-footer *::before, .site-footer *::after { transition: none !important; }
 }
+
+@media (max-width: 48rem) {
+  .site-footer .footer-bottom {
+    display: grid;
+    justify-content: start;
+  }
+
+  .site-footer .footer-contact-trigger {
+    order: -1;
+    justify-self: start;
+  }
+}
