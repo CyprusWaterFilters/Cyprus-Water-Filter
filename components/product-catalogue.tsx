@@ -14,13 +14,15 @@ import type { ReactNode } from 'react';
 import { ecosoftSofteners, waterSofteners } from '@/lib/water-softeners';
 import { waterCoolers } from '@/lib/water-coolers';
 import { showerFilters, showerFilterPrice } from '@/lib/shower-filters';
+import { uvSystems } from '@/lib/uv-systems';
 import { outdoorHousings } from '@/lib/outdoor-housings';
 import { productSlug } from '@/lib/product-routes';
 import { ranges, catalogueRanges, platinumWasser, sizes, products, productImage, hf2Specifications, hf2sSpecifications, fxSpecifications, type Product } from '@/lib/products';
 import { defaultFilters, isStandaloneRange, readFilters, filterProducts, type CatalogueFilters } from '@/lib/catalogue';
 
 const productPrices: Partial<Record<string, { installation: number; maintenance?: number; product?: number }>> = {
-  ...Object.fromEntries(showerFilters.map(({ id }) => [id, showerFilterPrice])),
+  ...Object.fromEntries(showerFilters.filter(({ id }) => id !== 'fitaqua-shower-filter').map(({ id }) => [id, showerFilterPrice])),
+  ...Object.fromEntries(uvSystems.map(({ id, installation }) => [id, { installation }])),
   'fx-10': { installation: 240 },
   'hf2-10': { installation: 220 },
   [productSlug(platinumWasser.model)]: { installation: 550, maintenance: 120 },
@@ -264,7 +266,10 @@ fx && <dl className="catalogue-detail-specs">
     `Three Stage Plus ${variant} ${model}`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
   const visibleShowerFilters = showerFilters.filter(({ id, name }) =>
     slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
-      `${name} shower filters φίλτρα μπάνιου φίλτρο ντους`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+      `${name} ${id === 'fitaqua-shower-filter' ? 'black chrome μαύρο χρωμέ' : ''} shower filters φίλτρα μπάνιου φίλτρο ντους`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+  const visibleUv = uvSystems.filter(({ id, name }) =>
+    slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
+      `${name} ${id} UV water disinfection sterilizer λάμπες UV απολύμανση νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
   const visibleOutdoor = outdoorHousings.filter(([image, name]) =>
     slug ? slug === `outdoor-${image}` : filters.range === 'all' && filters.size === 'all' &&
       name.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
@@ -277,8 +282,8 @@ fx && <dl className="catalogue-detail-specs">
   const visibleCoolers = waterCoolers.filter(({ id, name }) =>
     slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
       `${name} water cooler dispenser ψύκτες νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
-  const visibleCount = visibleShowerFilters.length + visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
-  const totalCount = showerFilters.length + waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
+  const visibleCount = visibleShowerFilters.length + visibleUv.length + visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
+  const totalCount = showerFilters.length + uvSystems.length + waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
   const hasOtherOsmosis = otherOsmosisCards.some(Boolean);
   const active = filters.range !== 'all' || filters.size !== 'all' || filters.query !== '';
   return <>
@@ -378,7 +383,7 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
-      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0 && visibleShowerFilters.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
+      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0 && visibleShowerFilters.length === 0 && visibleUv.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
         <section className={slug ? undefined : "catalogue-browser"} id="reverse-osmosis" aria-labelledby={slug ? undefined : "reverse-osmosis-title"}>
           {!slug && <div className="catalogue-browser-heading">
             <h2 id="reverse-osmosis-title">{t('Reverse osmosis water filters')}</h2>
@@ -520,10 +525,48 @@ fx && <dl className="catalogue-detail-specs">
               <img src={`/images/shower-filters/${id}.webp`} alt={name} loading={slug ? 'eager' : 'lazy'}/>
             </div>,
             <>
-              <p className="text-sm font-medium">
+              {id === 'fitaqua-shower-filter' ? <>
+                <p>{language === 'el'
+                  ? 'Φίλτρο ντους σε μαύρο και χρωμέ. Το μέσο χαλκού και ψευδαργύρου και τα πολυφωσφορικά βοηθούν στη μείωση του χλωρίου και στον περιορισμό των επικαθίσεων αλάτων.'
+                  : 'Shower filter available in black and chrome. Its copper-zinc medium and polyphosphates help reduce chlorine and limit limescale buildup.'}</p>
+                <dl className="catalogue-detail-specs">
+                  <div><dt>{language === 'el' ? 'Αλλαγή φίλτρου' : 'Filter replacement'}</dt><dd>{language === 'el' ? 'Κάθε 5.000 λίτρα ή 6 μήνες' : 'Every 5,000 litres or 6 months'}</dd></div>
+                  <div><dt>{t('Water temperature')}</dt><dd><bdi>{'2–45 °C'}</bdi></dd></div>
+                  <div><dt>{t('System inlet and outlet')}</dt><dd><bdi>½″</bdi></dd></div>
+                  <div><dt>{t('Dimensions')}</dt><dd><bdi>{'54 × 140 mm'}</bdi></dd></div>
+                </dl>
+                <div className="fitaqua-photo-row">
+                  <figure>
+                    <img src="/images/shower-filters/fitaqua-chrome.webp" alt={language === 'el' ? 'Φίλτρο FITAQUA σε χρωμέ' : 'Chrome FITAQUA filter'} width={1536} height={1536} loading="lazy"/>
+                    <figcaption>{language === 'el' ? 'Χρωμέ' : 'Chrome'}</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="/images/shower-filters/fitaqua-installed.webp" alt={language === 'el' ? 'Φίλτρο FITAQUA τοποθετημένο στο ντους' : 'FITAQUA filter installed in a shower'} width={1536} height={1536} loading="lazy"/>
+                    <figcaption>{language === 'el' ? 'Παράδειγμα εγκατάστασης' : 'Installation example'}</figcaption>
+                  </figure>
+                </div>
+              </> : <p className="text-sm font-medium">
                 {language === 'el' ? 'Ανταλλακτικό φίλτρο' : 'Replacement cartridge'}{' · '}
                 <bdi>{euro.format(showerFilterPrice.replacement)}</bdi>
-              </p>
+              </p>}
+              <ProductEnquiry model={name} onEnquire={enquire}/>
+            </>,
+          ))}
+        </div>
+      </section>}
+      {visibleUv.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
+        id="uv-water-sterilizers" aria-labelledby={slug ? undefined : 'uv-water-sterilizers-title'}>
+        {!slug && <div className="catalogue-browser-heading">
+          <h2 id="uv-water-sterilizers-title">{language === 'el' ? 'Συστήματα απολύμανσης νερού UV' : 'UV Water Sterilizers'}</h2>
+        </div>}
+        <div className={slug ? undefined : 'catalogue-grid'}>
+          {visibleUv.map(({ id, name, descriptionEl, descriptionEn, featuresEl, featuresEn }) => renderCard(id, name,
+            <img className={`uv-product-photo ${id}`} src={`/images/uv/${id}.webp`} alt={name} width={1153} height={1536} loading={slug ? 'eager' : 'lazy'}/>,
+            <>
+              <p>{language === 'el' ? descriptionEl : descriptionEn}</p>
+              <ul className="list-disc space-y-1 ps-5">
+                {(language === 'el' ? featuresEl : featuresEn).map(feature => <li key={feature}>{feature}</li>)}
+              </ul>
               <ProductEnquiry model={name} onEnquire={enquire}/>
             </>,
           ))}
