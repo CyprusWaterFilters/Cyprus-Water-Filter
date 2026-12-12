@@ -1,0 +1,81 @@
+{
+  "slug": "christmas-with-filtered-water",
+  "status": "published",
+  "publishedAt": "2026-12-12",
+  "category": "Water Filters in Cyprus",
+  "author": "Cyprus Water Filters",
+  "content": {
+    "en": {
+      "title": "Christmas with Clean, Filtered Water",
+      "description": "From the first coffee to Christmas dinner, discover how Microfilter FX and HF2 fit into your kitchen in Cyprus.",
+      "sections": [
+        {
+          "heading": "From the first coffee to Christmas dinner",
+          "paragraphs": [
+            "At Christmas the house fills with people. Coffee is brewing, soup is simmering and a jug of water makes its way around the table. With a filter at the kitchen tap, filtered water is on hand from the first morning coffee to Christmas dinner."
+          ]
+        },
+        {
+          "heading": "Which filter suits your kitchen?",
+          "paragraphs": [
+            "The Microfilter FX range combines 0.1 μm ultrafiltration with coconut-shell activated carbon. The carbon helps reduce chlorine taste and odour. FX is an option for everyday drinking water and hot drinks.",
+            "If you often see limescale in the kettle, take a look at Microfilter HF2. It combines sediment filtration and activated carbon with scale inhibition to help limit limescale buildup."
+          ],
+          "links": [
+            {
+              "href": "/products/fx-10",
+              "label": "Microfilter FX-10"
+            },
+            {
+              "href": "/products/hf2-10",
+              "label": "Microfilter HF2-10"
+            }
+          ]
+        },
+        {
+          "heading": "A small preparation before guests arrive",
+          "paragraphs": [
+            "Already have a filter? Check when you last changed the cartridge and whether the next replacement is due under the instructions for your model. On the day, fill a jug with filtered water. For a festive touch, add orange slices and a few mint leaves.",
+            "Merry Christmas from Water Filter Systems in Cyprus!"
+          ]
+        }
+      ]
+    },
+    "el": {
+      "title": "Χριστούγεννα με καθαρό, φιλτραρισμένο νερό",
+      "description": "Από τον πρώτο καφέ ως το χριστουγεννιάτικο τραπέζι, δες πώς τα φίλτρα Microfilter FX και HF2 ταιριάζουν στην κουζίνα σου.",
+      "sections": [
+        {
+          "heading": "Από τον πρώτο καφέ μέχρι το γιορτινό τραπέζι",
+          "paragraphs": [
+            "Τα Χριστούγεννα το σπίτι γεμίζει κόσμο. Ο καφές μπαίνει στη φωτιά, η σούπα σιγοβράζει και μια κανάτα με νερό περνά από χέρι σε χέρι στο τραπέζι. Το νερό είναι μέρος όλων αυτών των μικρών στιγμών. Με ένα φίλτρο κοντά στη βρύση της κουζίνας, έχεις φιλτραρισμένο νερό στη διάθεσή σου από τον πρώτο πρωινό καφέ μέχρι το γιορτινό τραπέζι."
+          ]
+        },
+        {
+          "heading": "Ποιο φίλτρο ταιριάζει στην κουζίνα σου;",
+          "paragraphs": [
+            "Η σειρά Microfilter FX συνδυάζει υπερδιήθηση UF 0,1 μm και ενεργό άνθρακα από κέλυφος καρύδας. Ο ενεργός άνθρακας βοηθά στη μείωση της γεύσης και της οσμής του χλωρίου. Είναι μια επιλογή για το νερό που πίνεις σκέτο και για τα ροφήματα που φτιάχνεις καθημερινά.",
+            "Αν βλέπεις συχνά άλατα στον βραστήρα, μπορείς να δεις τη σειρά Microfilter HF2. Συνδυάζει φίλτρανση σωματιδίων με ενεργό άνθρακα και αντιεπικαθιστική δράση που βοηθά στον περιορισμό των επικαθίσεων αλάτων."
+          ],
+          "links": [
+            {
+              "href": "/products/fx-10",
+              "label": "Microfilter FX-10"
+            },
+            {
+              "href": "/products/hf2-10",
+              "label": "Microfilter HF2-10"
+            }
+          ]
+        },
+        {
+          "heading": "Μια μικρή προετοιμασία πριν έρθουν οι καλεσμένοι",
+          "paragraphs": [
+            "Αν έχεις ήδη φίλτρο, έλεγξε πότε άλλαξες τελευταία φορά το ανταλλακτικό και αν πλησιάζει η επόμενη αλλαγή σύμφωνα με τις οδηγίες του μοντέλου σου. Την ημέρα του τραπεζιού, γέμισε μια κανάτα με φιλτραρισμένο νερό. Αν θέλεις κάτι πιο γιορτινό, πρόσθεσε φέτες πορτοκαλιού και λίγα φύλλα δυόσμου.",
+            "Καλά Χριστούγεννα από τη Water Filter Systems in Cyprus!"
+          ]
+        }
+      ]
+    }
+  }
+}
