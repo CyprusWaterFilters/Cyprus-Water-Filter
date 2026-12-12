@@ -69,7 +69,7 @@ for (const post of posts) {
     assert.equal(metadata.alternates.canonical, url);
     assert.equal(metadata.alternates.languages[language], url);
     assert.equal(metadata.openGraph.title, copy.title);
-    assert.equal(metadata.openGraph.images[0].alt, copy.imageAlt);
+    assert.equal(metadata.openGraph.images?.[0]?.alt, post.image ? copy.imageAlt : undefined);
     const schema = articleStructuredData(post, language);
     assert.equal(schema.inLanguage, language);
     assert.equal(schema.headline, copy.title);

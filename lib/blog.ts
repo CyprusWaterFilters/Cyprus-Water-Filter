@@ -30,12 +30,12 @@ export function validatePost(value: unknown, filename: string): asserts value is
   }
   if (!blogCategories.includes(post.category)) throw new Error(`Blog: unknown category in ${filename}.`);
   requireText(post.author, `${filename}: author`);
-  requireText(post.image, `${filename}: image`);
-  if (!/^\/images\/[a-zA-Z0-9/_-]+\.(webp|png|jpg|jpeg)$/.test(post.image) || !fs.existsSync(path.join(process.cwd(), 'public', post.image))) throw new Error(`Blog: missing or invalid local image in ${filename}.`);
+  if (post.image !== undefined && (typeof post.image !== 'string' || !/^\/images\/[a-zA-Z0-9/_-]+\.(webp|png|jpg|jpeg)$/.test(post.image) || !fs.existsSync(path.join(process.cwd(), 'public', post.image)))) throw new Error(`Blog: missing or invalid local image in ${filename}.`);
   if (!post.content?.en) throw new Error(`Blog: English content is required in ${filename}.`);
   for (const [language, copy] of Object.entries(post.content)) {
     if (!['en', 'el', 'ru', 'he', 'ar'].includes(language) || !copy || typeof copy !== 'object') throw new Error(`Blog: invalid language in ${filename}.`);
-    for (const field of ['title', 'description', 'imageAlt'] as const) requireText(copy[field], `${filename}: ${language}.${field}`);
+    for (const field of ['title', 'description'] as const) requireText(copy[field], `${filename}: ${language}.${field}`);
+    if (post.image) requireText(copy.imageAlt, `${filename}: ${language}.imageAlt`);
     if (!Array.isArray(copy.sections) || !copy.sections.length) throw new Error(`Blog: sections are required in ${filename}.`);
     for (const section of copy.sections) {
       requireText(section.heading, `${filename}: section heading`);
