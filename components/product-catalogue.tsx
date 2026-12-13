@@ -41,6 +41,23 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'watercare-floor-white': { product: 490, installation: 50 },
 };
 
+function UvProductPhotos({ id, name, greek }: { id: string; name: string; greek: boolean }) {
+  if (id === 'uv-c-led-flow-sensor') {
+    const clipId = 'uv-led-carton-crop';
+    return <div className="uv-product-gallery">
+      <svg className="uv-product-photo" viewBox="65 435 1030 545" role="img"
+        aria-label={greek ? 'Αρχική συσκευασία UV-C LED' : 'Original UV-C LED packaging'}>
+        <defs><clipPath id={clipId}><polygon points="136,463 1049,486 1065,931 1014,944 99,917 91,897"/></clipPath></defs>
+        <image href="/images/uv/uv-c-led-flow-sensor.webp" width={1153} height={1536} clipPath={`url(#${clipId})`}/>
+      </svg>
+      <img className="uv-product-photo" src="/images/uv/uv-c-led-unit.webp" width={960} height={640}
+        alt={greek ? 'Ενδεικτική εικόνα μονάδας UV-C LED' : 'Illustration of the UV-C LED unit'}/>
+    </div>;
+  }
+  return <img className="uv-product-photo" src="/images/uv/ultrarays-uv-c-kit.webp" width={960} height={640}
+    alt={greek ? `Ενδεικτική εικόνα του σετ ${name}` : `Illustration of the ${name} kit`}/>;
+}
+
 const coolerGalleries: Partial<Record<string, readonly string[]>> = {
   'avido-smart-pt-2488': ['avido-smart', 'avido-smart-showroom'],
   'midea-jl2245t-e-iot': ['midea-jl2245t', 'midea-jl2245t-angle'],
@@ -547,6 +564,10 @@ fx && <dl className="catalogue-detail-specs">
                     <img src="/images/shower-filters/fitaqua-installed.webp" alt={language === 'el' ? 'Φίλτρο FITAQUA τοποθετημένο στο ντους' : 'FITAQUA filter installed in a shower'} width={1536} height={1536} loading="lazy"/>
                     <figcaption>{language === 'el' ? 'Παράδειγμα εγκατάστασης' : 'Installation example'}</figcaption>
                   </figure>
+                  <figure className="fitaqua-photo-wide">
+                    <img src="/images/shower-filters/fitaqua-black-installation-detail.webp" alt={language === 'el' ? 'Μαύρο FITAQUA και κοντινή λήψη της σύνδεσής του στο ντους' : 'Black FITAQUA filter and a close-up of its shower connection'} width={1536} height={1024} loading="lazy"/>
+                    <figcaption>{language === 'el' ? 'Μαύρο φίλτρο και σύνδεση στο ντους' : 'Black filter and shower connection'}</figcaption>
+                  </figure>
                 </div>
               </> : <p className="text-sm font-medium">
                 {language === 'el' ? 'Ανταλλακτικό φίλτρο' : 'Replacement cartridge'}{' · '}
@@ -564,9 +585,12 @@ fx && <dl className="catalogue-detail-specs">
         </div>}
         <div className={slug ? undefined : 'catalogue-grid'}>
           {visibleUv.map(({ id, name, descriptionEl, descriptionEn, featuresEl, featuresEn }) => renderCard(id, name,
-            <img className={`uv-product-photo ${id}`} src={`/images/uv/${id}.webp`} alt={name} width={1153} height={1536} loading={slug ? 'eager' : 'lazy'}/>,
+            <UvProductPhotos id={id} name={name} greek={language === 'el'}/>,
             <>
               <p>{language === 'el' ? descriptionEl : descriptionEn}</p>
+              <p className="text-sm">{language === 'el'
+                ? 'Η εικόνα του εξοπλισμού είναι ενδεικτική.'
+                : 'The equipment image is illustrative.'}</p>
               <ul className="list-disc space-y-1 ps-5">
                 {(language === 'el' ? featuresEl : featuresEn).map(feature => <li key={feature}>{feature}</li>)}
               </ul>
