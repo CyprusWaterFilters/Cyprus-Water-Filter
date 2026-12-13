@@ -41,19 +41,21 @@ const productPrices: Partial<Record<string, { installation: number; maintenance?
   'watercare-floor-white': { product: 490, installation: 50 },
 };
 
-// Frames the photographed carton fronts without altering their printed labels.
-const uvPhotoFrames: Record<string, { viewBox: string; outline: string }> = {
-  'uv-c-led-flow-sensor': { viewBox: '65 435 1030 545', outline: '136,463 1049,486 1065,931 1014,944 99,917 91,897' },
-  'ultrarays-philips-uv-c': { viewBox: '-27 516 1141 332', outline: '5,544 1084,591 1082,816 0,802' },
-};
-
-function UvProductPhoto({ id, name }: { id: string; name: string }) {
-  const { viewBox, outline } = uvPhotoFrames[id];
-  const clipId = `uv-box-photo-${id}`;
-  return <svg className="uv-product-photo" viewBox={viewBox} role="img" aria-label={name}>
-    <defs><clipPath id={clipId}><polygon points={outline}/></clipPath></defs>
-    <image href={`/images/uv/${id}.webp`} width={1153} height={1536} clipPath={`url(#${clipId})`}/>
-  </svg>;
+function UvProductPhotos({ id, name, greek }: { id: string; name: string; greek: boolean }) {
+  if (id === 'uv-c-led-flow-sensor') {
+    const clipId = 'uv-led-carton-crop';
+    return <div className="uv-product-gallery">
+      <svg className="uv-product-photo" viewBox="65 435 1030 545" role="img"
+        aria-label={greek ? 'Αρχική συσκευασία UV-C LED' : 'Original UV-C LED packaging'}>
+        <defs><clipPath id={clipId}><polygon points="136,463 1049,486 1065,931 1014,944 99,917 91,897"/></clipPath></defs>
+        <image href="/images/uv/uv-c-led-flow-sensor.webp" width={1153} height={1536} clipPath={`url(#${clipId})`}/>
+      </svg>
+      <img className="uv-product-photo" src="/images/uv/uv-c-led-unit.webp" width={960} height={640}
+        alt={greek ? 'Ενδεικτική εικόνα μονάδας UV-C LED' : 'Illustration of the UV-C LED unit'}/>
+    </div>;
+  }
+  return <img className="uv-product-photo" src="/images/uv/ultrarays-uv-c-kit.webp" width={960} height={640}
+    alt={greek ? `Ενδεικτική εικόνα του σετ ${name}` : `Illustration of the ${name} kit`}/>;
 }
 
 const coolerGalleries: Partial<Record<string, readonly string[]>> = {
@@ -583,9 +585,12 @@ fx && <dl className="catalogue-detail-specs">
         </div>}
         <div className={slug ? undefined : 'catalogue-grid'}>
           {visibleUv.map(({ id, name, descriptionEl, descriptionEn, featuresEl, featuresEn }) => renderCard(id, name,
-            <UvProductPhoto id={id} name={name}/>,
+            <UvProductPhotos id={id} name={name} greek={language === 'el'}/>,
             <>
               <p>{language === 'el' ? descriptionEl : descriptionEn}</p>
+              <p className="text-sm">{language === 'el'
+                ? 'Η εικόνα του εξοπλισμού είναι ενδεικτική.'
+                : 'The equipment image is illustrative.'}</p>
               <ul className="list-disc space-y-1 ps-5">
                 {(language === 'el' ? featuresEl : featuresEn).map(feature => <li key={feature}>{feature}</li>)}
               </ul>
