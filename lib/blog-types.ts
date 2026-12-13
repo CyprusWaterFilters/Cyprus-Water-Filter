@@ -8,7 +8,7 @@ export const blogCategories = [
 export type ArticleCopy = {
   title: string;
   description: string;
-  imageAlt: string;
+  imageAlt?: string;
   sections: {
     heading: string;
     paragraphs: string[];
@@ -24,7 +24,7 @@ export type BlogPost = {
   publishedAt: string;
   updatedAt?: string;
   category: typeof blogCategories[number];
-  image: string;
+  image?: string;
   author: string;
   content: { en: ArticleCopy } & Partial<Record<Exclude<Language, 'en'>, ArticleCopy>>;
 };

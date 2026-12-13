@@ -22,6 +22,7 @@ import { defaultFilters, isStandaloneRange, readFilters, filterProducts, type Ca
 
 const productPrices: Partial<Record<string, { installation: number; maintenance?: number; product?: number }>> = {
   ...Object.fromEntries(showerFilters.filter(({ id }) => id !== 'fitaqua-shower-filter').map(({ id }) => [id, showerFilterPrice])),
+  'fitaqua-shower-filter': { installation: 35 },
   ...Object.fromEntries(uvSystems.map(({ id, installation }) => [id, { installation }])),
   'fx-10': { installation: 240 },
   'hf2-10': { installation: 220 },
@@ -529,8 +530,10 @@ fx && <dl className="catalogue-detail-specs">
                 <p>{language === 'el'
                   ? 'Φίλτρο ντους σε μαύρο και χρωμέ. Το μέσο χαλκού και ψευδαργύρου και τα πολυφωσφορικά βοηθούν στη μείωση του χλωρίου και στον περιορισμό των επικαθίσεων αλάτων.'
                   : 'Shower filter available in black and chrome. Its copper-zinc medium and polyphosphates help reduce chlorine and limit limescale buildup.'}</p>
+                <p>{language === 'el'
+                  ? 'Φίλτρο μίας χρήσης. Όταν χρειαστεί αλλαγή, αντικαθίσταται ολόκληρο, χωρίς ανταλλακτικό.'
+                  : 'Single-use filter. When replacement is due, replace the entire unit; there is no separate cartridge.'}</p>
                 <dl className="catalogue-detail-specs">
-                  <div><dt>{language === 'el' ? 'Αλλαγή φίλτρου' : 'Filter replacement'}</dt><dd>{language === 'el' ? 'Κάθε 5.000 λίτρα ή 6 μήνες' : 'Every 5,000 litres or 6 months'}</dd></div>
                   <div><dt>{t('Water temperature')}</dt><dd><bdi>{'2–45 °C'}</bdi></dd></div>
                   <div><dt>{t('System inlet and outlet')}</dt><dd><bdi>½″</bdi></dd></div>
                   <div><dt>{t('Dimensions')}</dt><dd><bdi>{'54 × 140 mm'}</bdi></dd></div>

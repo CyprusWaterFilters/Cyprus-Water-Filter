@@ -26,6 +26,7 @@ export function articleMetadata(post: BlogPost, requested: Language): Metadata {
   const language = articleLanguage(post, requested);
   const copy = post.content[language]!;
   const url = localizedBlogUrl(post.slug, language);
+  const image = post.image ? new URL(post.image, blogSiteUrl).href : undefined;
   return {
     title: `${copy.title} | Cyprus Water Filters`, description: copy.description,
     alternates: { canonical: url, languages: articleAlternates(post) },
@@ -34,9 +35,9 @@ export function articleMetadata(post: BlogPost, requested: Language): Metadata {
       locale: language === 'el' ? 'el_GR' : language === 'en' ? 'en_GB' : language,
       publishedTime: post.publishedAt, modifiedTime: post.updatedAt ?? post.publishedAt,
       authors: [post.author], section: post.category,
-      images: [{ url: new URL(post.image, blogSiteUrl).href, alt: copy.imageAlt }],
+      images: image ? [{ url: image, alt: copy.imageAlt }] : undefined,
     },
-    twitter: { card: 'summary_large_image', title: copy.title, description: copy.description, images: [new URL(post.image, blogSiteUrl).href] },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title: copy.title, description: copy.description, images: image ? [image] : undefined },
   };
 }
 
@@ -47,7 +48,8 @@ export function articleStructuredData(post: BlogPost, requested: Language) {
   return {
     '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#article`,
     headline: copy.title, description: copy.description,
-    image: new URL(post.image, blogSiteUrl).href, datePublished: post.publishedAt,
+    ...(post.image ? { image: new URL(post.image, blogSiteUrl).href } : {}),
+    datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt, inLanguage: language,
     author: { '@type': 'Organization', name: post.author },
     publisher: { '@type': 'Organization', name: 'Cyprus Water Filters', url: blogSiteUrl },
