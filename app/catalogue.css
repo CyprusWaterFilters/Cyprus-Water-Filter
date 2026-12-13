@@ -263,3 +263,10 @@
 .water-cooler-media img { width: 100%; height: 100%; min-height: 0; max-height: 34rem; padding: 2rem .75rem .5rem; object-fit: contain; }
 .water-cooler-origin { position: absolute; z-index: 1; inset-block-start: .65rem; inset-inline-start: .65rem; padding: .25rem .5rem; border-radius: .35rem; background: #e4f1eb; color: #134732; font-size: .75rem; font-weight: 700; }
 .water-cooler-catalogue-crop { object-view-box: inset(25% 46% 55% 7%); }
+
+.fitaqua-photo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.fitaqua-photo-row figure { margin: 0; min-width: 0; text-align: center; }
+.fitaqua-photo-row img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.fitaqua-photo-row figcaption { margin-top: .35rem; font-size: .875rem; }
+.uv-product-photo.uv-c-led-flow-sensor { object-view-box: inset(27% 0 34% 4%); }
+.uv-product-photo.ultrarays-philips-uv-c { object-view-box: inset(35% 1% 46% 0); }
