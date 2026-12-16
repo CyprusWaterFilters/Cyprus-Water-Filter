@@ -630,6 +630,13 @@ fx && <dl className="catalogue-detail-specs">
                 </div>
                 <figcaption className="mt-2 text-sm">{language === 'el' ? 'Ενδεικτική τομή' : 'Illustrative cutaway'}</figcaption>
               </figure>
+              {slug && <figure className="mt-3">
+                <img src="/images/scale/kalyxx-galvanic-diagram.jpg"
+                  alt={language === 'el' ? 'Διάγραμμα της γαλβανικής κυψέλης του KalyxX και σύγκριση κρυστάλλων ασβεστίτη και αραγωνίτη' : 'Diagram of the KalyxX galvanic cell and comparison of calcite and aragonite crystals'}
+                  className="block h-auto w-full max-w-[600px] rounded-lg"
+                  width={600} height={600} loading="lazy" decoding="async"/>
+                <figcaption className="mt-2 text-sm">{language === 'el' ? 'Ενδεικτικό διάγραμμα λειτουργίας της γαλβανικής κυψέλης' : 'Illustrative diagram of the galvanic cell'}</figcaption>
+              </figure>}
               <ProductEnquiry model={scaleName} onEnquire={enquire}/>
             </>,
           )}
