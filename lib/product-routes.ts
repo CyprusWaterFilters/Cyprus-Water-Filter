@@ -15,6 +15,7 @@ export const productRoutes: Record<string, string> = {
   ...Object.fromEntries(waterCoolers.map(({ id, name }) => [id, name])),
   ...Object.fromEntries(outdoorHousings.map(([image, name]) => [`outdoor-${image}`, name])),
   ...Object.fromEntries(products.map(({ model }) => [productSlug(model), model])),
+  'ips-kalyxx-blueline': 'IPS KalyxX BlueLine',
   'three-stage-plus-1': 'Three Stage Plus 1',
   'three-stage-plus-2': 'Three Stage Plus 2',
   'reverse-osmosis-system': 'Reverse Osmosis',

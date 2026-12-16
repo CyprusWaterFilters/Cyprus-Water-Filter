@@ -288,6 +288,10 @@ fx && <dl className="catalogue-detail-specs">
   const visibleUv = uvSystems.filter(({ id, name }) =>
     slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
       `${name} ${id} UV water disinfection sterilizer λάμπες UV απολύμανση νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
+  const scaleId = 'ips-kalyxx-blueline';
+  const scaleName = 'IPS KalyxX BlueLine';
+  const visibleScale = slug ? slug === scaleId : filters.range === 'all' && filters.size === 'all' &&
+    ['ipskalyxxblueline', 'limescale', 'antiscale', 'διασπαστήςαλάτων', 'διασπαστηςαλατων'].some(term => term.includes(searchTerm));
   const visibleOutdoor = outdoorHousings.filter(([image, name]) =>
     slug ? slug === `outdoor-${image}` : filters.range === 'all' && filters.size === 'all' &&
       name.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
@@ -300,8 +304,8 @@ fx && <dl className="catalogue-detail-specs">
   const visibleCoolers = waterCoolers.filter(({ id, name }) =>
     slug ? slug === id : filters.range === 'all' && filters.size === 'all' &&
       `${name} water cooler dispenser ψύκτες νερού`.toLowerCase().replace(/[\s-]/g, '').includes(searchTerm));
-  const visibleCount = visibleShowerFilters.length + visibleUv.length + visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
-  const totalCount = showerFilters.length + uvSystems.length + waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
+  const visibleCount = Number(visibleScale) + visibleShowerFilters.length + visibleUv.length + visibleCoolers.length + visibleEcosoftSofteners.length + visibleSofteners.length + visibleOutdoor.length + visibleThreeStage.length + visible.length + visibleKrausen.length + otherOsmosisCards.filter(Boolean).length;
+  const totalCount = 1 + showerFilters.length + uvSystems.length + waterCoolers.length + ecosoftSofteners.length + waterSofteners.length + outdoorHousings.length + threeStagePlusVariants.length + products.length + krausenSystems.length + otherOsmosisCards.length;
   const hasOtherOsmosis = otherOsmosisCards.some(Boolean);
   const active = filters.range !== 'all' || filters.size !== 'all' || filters.query !== '';
   return <>
@@ -401,7 +405,7 @@ fx && <dl className="catalogue-detail-specs">
           ))}
         </div>
       </section>}
-      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0 && visibleShowerFilters.length === 0 && visibleUv.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
+      {(!slug || (!slug.startsWith('three-stage-plus-') && !slug.startsWith('outdoor-') && !visibleScale && !slug.startsWith('saturn-') && visibleEcosoftSofteners.length === 0 && visibleCoolers.length === 0 && visibleShowerFilters.length === 0 && visibleUv.length === 0)) && (hasOtherOsmosis || reverseOsmosisSystems.length > 0 || visibleKrausen.length > 0) && (
         <section className={slug ? undefined : "catalogue-browser"} id="reverse-osmosis" aria-labelledby={slug ? undefined : "reverse-osmosis-title"}>
           {!slug && <div className="catalogue-browser-heading">
             <h2 id="reverse-osmosis-title">{t('Reverse osmosis water filters')}</h2>
@@ -597,6 +601,38 @@ fx && <dl className="catalogue-detail-specs">
               <ProductEnquiry model={name} onEnquire={enquire}/>
             </>,
           ))}
+        </div>
+      </section>}
+      {visibleScale && <section className={slug ? undefined : 'catalogue-browser'}
+        id="scale-treatment" aria-labelledby={slug ? undefined : 'scale-treatment-title'}>
+        {!slug && <div className="catalogue-browser-heading">
+          <h2 id="scale-treatment-title">{language === 'el' ? 'Διασπαστής αλάτων' : 'Limescale Protection'}</h2>
+        </div>}
+        <div className={slug ? undefined : 'catalogue-grid'}>
+          {renderCard(scaleId, scaleName,
+            <img src="/images/scale/kalyxx-blueline.webp" alt={scaleName} width={800} height={800} loading={slug ? 'eager' : 'lazy'}/>,
+            <>
+              <p>{language === 'el'
+                ? 'Συσκευή προστασίας από επικαθίσεις αλάτων που τοποθετείται στη σωλήνωση. Η γαλβανική επεξεργασία TGP® βοηθά να περιοριστεί η δημιουργία επικαθίσεων σε σωληνώσεις, βρύσες και θερμοσίφωνες.'
+                : 'Inline limescale protection device. TGP® galvanic treatment helps reduce the formation of scale deposits in pipes, taps and water heaters.'}</p>
+              <ul className="list-disc space-y-1 ps-5">
+                <li>{language === 'el' ? 'Ανοξείδωτο σώμα. Για συμβατά δίκτυα κρύου πόσιμου και ζεστού νερού.' : 'Stainless-steel body. For compatible cold drinking-water and hot-water lines.'}</li>
+                <li>{language === 'el' ? 'Λειτουργεί χωρίς ηλεκτρικό ρεύμα, χημικά πρόσθετα ή ανταλλακτικό φίλτρο.' : 'Operates without electricity, chemical additives or a replacement cartridge.'}</li>
+                <li>{language === 'el' ? 'Δεν αφαιρεί τα διαλυμένα άλατα και δεν αντικαθιστά αποσκληρυντή ή φίλτρο πόσιμου νερού.' : 'Does not remove dissolved minerals or replace a water softener or drinking-water filter.'}</li>
+                <li>{language === 'el' ? 'Η διάσταση σύνδεσης επιλέγεται ανάλογα με τη σωλήνωση και την απαιτούμενη παροχή.' : 'Connection size is selected to suit the pipework and required flow.'}</li>
+              </ul>
+              <figure>
+                <div style={{ aspectRatio: '4 / 1', overflow: 'hidden', position: 'relative' }}>
+                  <img src="/images/scale/kalyxx-cutaway.webp"
+                    alt={language === 'el' ? 'Ενδεικτική τομή της συσκευής πάνω στη σωλήνωση' : 'Illustrative cutaway of the device in the pipework'}
+                    style={{ position: 'absolute', top: '-250%', width: '100%', maxHeight: 'none' }}
+                    width={1400} height={1400} loading="lazy"/>
+                </div>
+                <figcaption className="mt-2 text-sm">{language === 'el' ? 'Ενδεικτική τομή' : 'Illustrative cutaway'}</figcaption>
+              </figure>
+              <ProductEnquiry model={scaleName} onEnquire={enquire}/>
+            </>,
+          )}
         </div>
       </section>}
       {visibleOutdoor.length > 0 && <section className={slug ? undefined : 'catalogue-browser'}
