@@ -13,6 +13,7 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { ScrollEntrances } from '@/components/scroll-entrances';
 import { CertificateTrust } from '@/components/certificate-trust';
+import { HolidayGreeting } from '@/components/holiday-greeting';
 
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
       <ScrollEntrances/>
       <SiteHeader onEnquire={enquire}/>
       <main id="main">
+        <HolidayGreeting/>
         <section className="water-hero" aria-labelledby="hero-title">
           <picture className="water-hero-scene">
             <source media="(max-width: 56rem)" srcSet="/images/water-hero-mobile.png"/>
