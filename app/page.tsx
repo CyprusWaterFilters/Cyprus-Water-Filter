@@ -12,6 +12,7 @@ import { ranges, modelName, productImage } from '@/lib/products';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { ScrollEntrances } from '@/components/scroll-entrances';
+import { HolidayPoster } from '@/components/holiday-poster';
 import { CertificateTrust } from '@/components/certificate-trust';
 
 
@@ -37,6 +38,7 @@ export default function Home() {
             <a className="water-hero-cta" href="#collection"><span>{t("Explore the systems")}</span><span className="water-hero-cta-icon" aria-hidden="true"><ArrowUpRight size={23}/></span></a>
             <p className="water-hero-reassurance"><Check size={15} aria-hidden="true"/> {t("Commercial-grade systems. Local guidance.")}</p>
           </div>
+          <HolidayPoster/>
           <a href="#collection" className="water-hero-discover"><span className="water-hero-discover-icon"><ArrowDown size={18}/></span><span>{t("A stronger standard.")}<br/><strong>{t("Right at home.")}</strong></span></a>
         </section>
         <div className="benefit-strip" id="why"><span><GlassWater/> {t("Commercial-grade filtration at your tap")}</span><span><Leaf/> {t("Sized for your household")}</span><span><MessageCircle/> {t("Local guidance from selection to fit")}</span></div>
