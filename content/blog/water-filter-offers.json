@@ -1,0 +1,35 @@
+{
+  "slug": "water-filter-offers",
+  "status": "published",
+  "publishedAt": "2026-12-27",
+  "category": "Water Filters in Cyprus",
+  "author": "Cyprus Water Filters",
+  "content": {
+    "el": {
+      "title": "Ρώτησέ μας για τις νέες προσφορές σε φίλτρα νερού",
+      "description": "Επικοινώνησε μαζί μας για διαθέσιμες προσφορές σε φίλτρα νερού στην Κύπρο και για το κόστος με εγκατάσταση.",
+      "sections": [
+        {
+          "heading": "Επικοινώνησε μαζί μας",
+          "paragraphs": [
+            "Ψάχνεις φίλτρο νερού για το σπίτι ή την επιχείρησή σου; Πες μας τι χρειάζεσαι και θα σε ενημερώσουμε για τις διαθέσιμες προσφορές, τις επιλογές που ταιριάζουν στον χώρο σου και το κόστος με εγκατάσταση.",
+            "Στείλε μας μήνυμα από το κουμπί WhatsApp παρακάτω ή κάλεσέ μας στο 9691 1787."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Ask Us About New Water Filter Offers",
+      "description": "Contact us for current water filter offers in Cyprus and pricing with installation.",
+      "sections": [
+        {
+          "heading": "Get in touch",
+          "paragraphs": [
+            "Looking for a water filter for your home or business? Tell us what you need and we’ll explain the current offers, which options suit your space and what they cost with installation.",
+            "Message us using the WhatsApp button below or call 9691 1787."
+          ]
+        }
+      ]
+    }
+  }
+}
