@@ -1,0 +1,83 @@
+{
+  "slug": "happy-new-year-2027",
+  "status": "published",
+  "publishedAt": "2026-12-29",
+  "category": "Water Filters in Cyprus",
+  "author": "Cyprus Water Filters",
+  "content": {
+    "el": {
+      "title": "Καλή χρονιά 2027 με φιλτραρισμένο νερό στο σπίτι",
+      "description": "Ξεκίνα το 2027 ελέγχοντας το ανταλλακτικό σου ή διαλέγοντας το πρώτο φίλτρο νερού για την κουζίνα σου.",
+      "sections": [
+        {
+          "heading": "Φιλτραρισμένο νερό στην καθημερινότητά σου",
+          "paragraphs": [
+            "Ο πρώτος καφές της χρονιάς, το νερό που παίρνεις μαζί σου στη δουλειά, η κανάτα στο οικογενειακό τραπέζι. Το νερό είναι μέρος της καθημερινότητάς μας. Η αρχή του 2027 είναι μια καλή αφορμή να δεις αν το φίλτρο της κουζίνας σου χρειάζεται συντήρηση ή αν ήρθε η ώρα να βάλεις το πρώτο σου."
+          ]
+        },
+        {
+          "heading": "Έχεις ήδη φίλτρο; Δες πότε άλλαξες το ανταλλακτικό",
+          "paragraphs": [
+            "Κοίτα την ημερομηνία της τελευταίας αλλαγής και σύγκρινέ τη με τις οδηγίες του μοντέλου σου. Αν δεν ξέρεις ποιο ανταλλακτικό χρειάζεσαι, βγάλε μια φωτογραφία της ετικέτας του φίλτρου και στείλ’ τη μας. Ο κωδικός στην ετικέτα μάς βοηθά να βρούμε το συμβατό ανταλλακτικό."
+          ]
+        },
+        {
+          "heading": "Ψάχνεις το πρώτο σου φίλτρο; Ξεκίνα από αυτό που σε ενοχλεί",
+          "paragraphs": [
+            "Αν παρατηρείς γεύση ή οσμή χλωρίου, δες τις επιλογές με ενεργό άνθρακα. Αν σε απασχολούν κυρίως οι λευκές επικαθίσεις στον βραστήρα, μπορείς να συγκρίνεις λύσεις που περιορίζουν τις επικαθίσεις με συστήματα αντίστροφης όσμωσης, που μειώνουν τα διαλυμένα άλατα. Υπάρχουν και μοντέλα αντίστροφης όσμωσης με τελικό φίλτρο εμπλουτισμού."
+          ],
+          "links": [
+            {
+              "href": "/products",
+              "label": "Δες τα φίλτρα νερού"
+            }
+          ]
+        },
+        {
+          "heading": "Καλή χρονιά και ευτυχισμένο το 2027!",
+          "paragraphs": [
+            "Αν θέλεις βοήθεια για να διαλέξεις φίλτρο ή να μάθεις τις διαθέσιμες προσφορές και το κόστος με εγκατάσταση, στείλε μας μήνυμα από το κουμπί WhatsApp παρακάτω ή κάλεσέ μας στο 9691 1787.",
+            "Ευχές από τη Water Filter Systems in Cyprus!"
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Happy New Year 2027 with Filtered Water at Home",
+      "description": "Start 2027 by checking your replacement cartridge or choosing your first kitchen water filter.",
+      "sections": [
+        {
+          "heading": "Filtered water in your daily routine",
+          "paragraphs": [
+            "The first coffee of the year, the water you take to work and the jug on the family table. Water is part of everyday life. The start of 2027 is a good time to see whether your kitchen filter needs servicing or whether you are ready to install your first one."
+          ]
+        },
+        {
+          "heading": "Already have a filter? Check when you last changed the cartridge",
+          "paragraphs": [
+            "Check the date of the last change against the instructions for your model. If you are unsure which cartridge you need, take a photo of the filter label and send it to us. The code on the label helps us identify a compatible replacement."
+          ]
+        },
+        {
+          "heading": "Choosing your first filter? Start with what bothers you",
+          "paragraphs": [
+            "If you notice a chlorine taste or smell, look at activated carbon options. If white deposits in the kettle are your main concern, compare options that help limit scale buildup with reverse osmosis systems, which reduce dissolved salts. Some reverse osmosis models also include a final remineralisation filter."
+          ],
+          "links": [
+            {
+              "href": "/products",
+              "label": "Explore our water filters"
+            }
+          ]
+        },
+        {
+          "heading": "Happy New Year and all the best for 2027!",
+          "paragraphs": [
+            "For help choosing a filter, current offers or pricing with installation, message us using the WhatsApp button below or call 9691 1787.",
+            "Best wishes from Water Filter Systems in Cyprus!"
+          ]
+        }
+      ]
+    }
+  }
+}
