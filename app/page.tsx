@@ -33,7 +33,7 @@ export default function Home() {
           <div className="water-hero-wash" aria-hidden="true"/>
           <div className="water-hero-content">
             <p className="water-hero-kicker"><span aria-hidden="true"/> {t("COMMERCIAL-GRADE WATER, AT HOME.")}</p>
-            <h1 id="hero-title">{t("Water Filter Systems")}</h1>
+            <h1 id="hero-title" className="water-hero-brand-title"><span className="sr-only">{t("Water Filter Systems")}</span><img src="/images/water-filter-systems-drop-logo.webp" width={768} height={320} alt=""/></h1>
             <p className="water-hero-subtitle">{t("Commercial filtration.")} {t("Made for")} <em>{t("home.")}</em></p>
             <p className="water-hero-copy">{t("Built for demanding settings.")}<br className="water-hero-copy-break"/> {t("Professionally matched to everyday life at home and businesses")}</p>
             <a className="water-hero-cta" href="#collection"><span>{t("Explore the systems")}</span><span className="water-hero-cta-icon" aria-hidden="true"><ArrowUpRight size={23}/></span></a>
