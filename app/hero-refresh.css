@@ -181,7 +181,7 @@
 
 .header-brand img {
   display: block;
-  width: clamp(5rem, 11vw, 7.25rem);
+  width: clamp(7rem, 12vw, 9.25rem);
   height: auto;
   border-radius: .25rem;
 }
